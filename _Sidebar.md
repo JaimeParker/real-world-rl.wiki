@@ -2,7 +2,7 @@
 
 [中文首页](https://github.com/JaimeParker/real-world-rl/wiki)
 
-## 完整译文
+## 中文文档
 
 - [文档索引](https://github.com/JaimeParker/real-world-rl/wiki/zh-README)
 - [基于 Transformer 的动作分块 ACT](https://github.com/JaimeParker/real-world-rl/wiki/zh-act)
@@ -19,6 +19,7 @@
 - [rlgarden-robot-infra](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra)
 - [HIL-RL（SiLRI）](https://github.com/JaimeParker/real-world-rl/wiki/zh-silri)
 - [遥操作](https://github.com/JaimeParker/real-world-rl/wiki/zh-teleop)
+- [双臂 Franka 与 GELLO 单机接管测试](https://github.com/JaimeParker/real-world-rl/wiki/zh-testing-bimanual-franka-gello-smoke)
 - [0. 总览与安全](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview)
 - [1. 安装](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-01-install)
 - [2. 配置工作站](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-02-station)

@@ -2,6 +2,8 @@
 
 这里提供 `docs/` 全部 20 篇文档的完整中文译文，并补充项目 README、设备层 README、ACT 说明和机械臂控制配置，共 24 篇。下方教程、专题与参考文档均链接到中文版，涵盖从配置 Franka 与 GELLO，到示范采集、基础策略、人工介入强化学习和部署的完整流程。各译文顶部的 English 链接可对照原文；命令、参数、配置键和程序输出保留原样。
 
+另提供原生中文[双臂 Franka 与 GELLO 单机接管测试案例](https://github.com/JaimeParker/real-world-rl/wiki/zh-testing-bimanual-franka-gello-smoke)，包含新 Ubuntu 上位机安装、从 NUC 迁移、操作指南与[CSV 记录表](https://github.com/JaimeParker/real-world-rl/blob/main/docs/zh-CN/testing/bimanual-franka-gello-smoke-record.csv)。案例按一次尝试后退出组织，真机结果留待现场填写。
+
 项目由 `real_world_rl`（训练与环境）、`robot_infra`（设备与守护进程）和 `rl-garden`（算法依赖，Git 子模块）组成。GitHub 仓库名为 `real-world-rl`；已有本地目录可能仍叫 `rlgarden-real-world`。以下涉及的命令均从项目根目录运行。
 
 [中文文档索引](https://github.com/JaimeParker/real-world-rl/wiki/zh-README) · [项目说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme) · [设备层说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra)
@@ -16,6 +18,7 @@
 | 开始人工介入强化学习 | [06 操作员指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
 | 在已有 BC 或 ACT 上学习修正 | [残差 RL](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
 | 从不完全理想的人工介入中学习 | [SiLRI](https://github.com/JaimeParker/real-world-rl/wiki/zh-silri) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
+| 新上位机首次验证双臂 GELLO 接管 | [单机接管测试与操作指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-testing-bimanual-franka-gello-smoke) |
 | 使用双臂和两套 GELLO | [双臂环境](https://github.com/JaimeParker/real-world-rl/wiki/zh-bimanual)，其中按教程步骤列出了单臂配置的改法 |
 | 把训练结果部署到机器人 | [08 部署](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy) |
 | 恢复中断实验、核对成功率与局部接管数据 | [真机实验](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments) |
