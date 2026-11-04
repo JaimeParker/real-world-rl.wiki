@@ -1,8 +1,10 @@
+> Generated from `docs/zh-CN/act.md` at 8674326; edit the file in the repository, not this page.
+
 <a id="action-chunking-with-transformers-act"></a>
 
 # 基于 Transformer 的动作分块 ACT
 
-[中文入口](https://github.com/JaimeParker/real-world-rl/wiki/Home) · [English](https://github.com/JaimeParker/real-world-rl/blob/main/rl-garden/rl_garden/models/act/README.md)
+[中文入口](zh-docs) · [English](https://github.com/JaimeParker/real-world-rl/blob/main/rl-garden/rl_garden/models/act/README.md)
 
 本实现用于运行论文 [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware](https://arxiv.org/pdf/2304.13705) 的 ACT 算法，改编自[原始代码](https://github.com/tonyzhaozh/act)。
 

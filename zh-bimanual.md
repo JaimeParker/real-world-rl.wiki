@@ -1,12 +1,14 @@
+> Generated from `docs/zh-CN/bimanual.md` at 8674326; edit the file in the repository, not this page.
+
 <a id="two-arms-as-one-env-real_robot_bimanual"></a>
 
 # 将两条机械臂组合成一个环境（`real_robot_bimanual`）
 
-[中文入口](https://github.com/JaimeParker/real-world-rl/wiki/Home) · [English](https://github.com/JaimeParker/real-world-rl/blob/main/docs/bimanual.md)
+[中文入口](zh-docs) · [English](bimanual)
 
 `--env-backend real_robot_bimanual` 把两条 `robot_infra` 机械臂作为一个环境控制：每臂一个 `RealRobotEnv`，可连接本地机器人或独立守护进程；两臂并行步进，共用一个动作和观测。单臂 `real_robot` 保持原有行为。
 
-[教程](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview) 覆盖单臂从配置向导到部署的过程；下方[双臂教程步骤](#two-arms-the-tutorial-steps)逐项说明双臂工作站的修改。
+[教程](zh-tutorial-00-overview) 覆盖单臂从配置向导到部署的过程；下方[双臂教程步骤](#two-arms-the-tutorial-steps)逐项说明双臂工作站的修改。
 
 <a id="config"></a>
 
@@ -57,7 +59,7 @@ real_robot_bimanual:
 [left arm block, right arm block, left gripper, right gripper]
 ```
 
-每个机械臂块在 `cartesian_delta` 下为 6 维，关节模式下为 `num_joints` 维，含义与单臂相同，见 [README 动作约定](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme#action-contract)。启用 `gripper_in_action` 时另有两个夹爪维度。环境 `action_contract` 包含 `num_arms: 2`、`arm_names` 和逐臂 `joint_limits`，即 `[left limits, right limits]` 或 null。
+每个机械臂块在 `cartesian_delta` 下为 6 维，关节模式下为 `num_joints` 维，含义与单臂相同，见 [README 动作约定](zh-project-readme#action-contract)。启用 `gripper_in_action` 时另有两个夹爪维度。环境 `action_contract` 包含 `num_arms: 2`、`arm_names` 和逐臂 `joint_limits`，即 `[left limits, right limits]` 或 null。
 
 <a id="observation"></a>
 
@@ -76,20 +78,20 @@ real_robot_bimanual:
 
 ## 运行两个守护进程
 
-每臂使用独立 `robot_infra` 守护进程、机器人 YAML 和端口，见 robot_infra README 的[如何开始](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra#how-to-start)。可以在两台机器人 PC 上运行，也可以在一台 PC 上使用两个端口：
+每臂使用独立 `robot_infra` 守护进程、机器人 YAML 和端口，见 robot_infra README 的[如何开始](zh-robot-infra#how-to-start)。可以在两台机器人 PC 上运行，也可以在一台 PC 上使用两个端口：
 
 ```bash
 python -m robot_infra.server --config left.yaml --bind 0.0.0.0:50051 --watchdog-s 5
 python -m robot_infra.server --config right.yaml --bind 0.0.0.0:50052 --watchdog-s 5
 ```
 
-含 `robots:` 列表的 robot_infra 工作站 YAML 描述两臂。`python -m robot_infra.setup` 的[配置向导](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra#setup-wizard)会生成该文件；不传 `--config` 运行 `python -m robot_infra.server --watchdog-s 5`，会按文件中每臂的 `daemon.bind` 启动一个进程。因此仅在使用独立 YAML 文件时才需要上面的两条命令。将 `left.remote` / `right.remote` 指向对应地址。
+含 `robots:` 列表的 robot_infra 工作站 YAML 描述两臂。`python -m robot_infra.setup` 的[配置向导](zh-robot-infra#setup-wizard)会生成该文件；不传 `--config` 运行 `python -m robot_infra.server --watchdog-s 5`，会按文件中每臂的 `daemon.bind` 启动一个进程。因此仅在使用独立 YAML 文件时才需要上面的两条命令。将 `left.remote` / `right.remote` 指向对应地址。
 
 <a id="teleop-and-demo-recording"></a>
 
 ## 遥操作与示范录制
 
-`--teleop-device bimanual` 用每臂一个主臂控制双臂；`--teleop-arm-device` 选择各臂设备：默认 `leader_arm` 是各臂守护进程提供的机器人 `teleop:` 部件 GELLO；`robot` 使用该机器人任意遥操作部件；`gello` 使用插在 actor 机器上的 GELLO。默认 `--teleop-idle-behavior hold` 在只有一位操作员介入时保持未选中的机械臂和夹爪；`policy` 将未选中部件交给策略。`--teleop-selected-parts` 可按名称限定机械臂和夹爪部件。人工掩码标识实际专家维度，与保持动作覆盖分别记录。[teleop.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-teleop#two-arms-bimanual) 包含细节及逐臂选项 YAML。
+`--teleop-device bimanual` 用每臂一个主臂控制双臂；`--teleop-arm-device` 选择各臂设备：默认 `leader_arm` 是各臂守护进程提供的机器人 `teleop:` 部件 GELLO；`robot` 使用该机器人任意遥操作部件；`gello` 使用插在 actor 机器上的 GELLO。默认 `--teleop-idle-behavior hold` 在只有一位操作员介入时保持未选中的机械臂和夹爪；`policy` 将未选中部件交给策略。`--teleop-selected-parts` 可按名称限定机械臂和夹爪部件。人工掩码标识实际专家维度，与保持动作覆盖分别记录。[teleop.md](zh-teleop#two-arms-bimanual) 包含细节及逐臂选项 YAML。
 
 通过两个守护进程运行 HIL actor，用一个键盘控制切换和事件：
 
@@ -107,7 +109,7 @@ python examples/train_real_world.py hil_serl --role actor --config bimanual.yaml
     --teleop-options-yaml local/station.yaml --teleop-event-device keyboard
 ```
 
-示范录制使用相同参数，见 [recording-demos.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-recording-demos)：
+示范录制使用相同参数，见 [recording-demos.md](zh-recording-demos)：
 
 ```bash
 python examples/record_real_demos.py --config bimanual.yaml \
@@ -164,11 +166,11 @@ python examples/deploy_real_robot.py --checkpoint runs/<bc run>/checkpoints/fina
 
 ## 双臂教程步骤
 
-将[教程](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview)应用到两台 Franka、每臂一套 GELLO 时，逐步修改如下。按键、接管起始方式、奖励规则与指标保持相同。
+将[教程](zh-tutorial-00-overview)应用到两台 Franka、每臂一套 GELLO 时，逐步修改如下。按键、接管起始方式、奖励规则与指标保持相同。
 
-**硬件（[01](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-01-install)）。** 每臂需要一台 Franka Panda 与 Hand、一套 GELLO 与总线适配器，以及一台腕部相机。第二臂的 FCI 地址必须不同，向导还会探测 `172.16.1.2`。
+**硬件（[01](zh-tutorial-01-install)）。** 每臂需要一台 Franka Panda 与 Hand、一套 GELLO 与总线适配器，以及一台腕部相机。第二臂的 FCI 地址必须不同，向导还会探测 `172.16.1.2`。
 
-**工作站（[02](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-02-station)）。** 在 `number of arms` 处回答 `2`，默认名称为 `left right`。向导会对每臂提问一次，分别显示 `-- arm 'left' (1/2) --` 和 `-- arm 'right' (2/2) --`：
+**工作站（[02](zh-tutorial-02-station)）。** 在 `number of arms` 处回答 `2`，默认名称为 `left right`。向导会对每臂提问一次，分别显示 `-- arm 'left' (1/2) --` 和 `-- arm 'right' (2/2) --`：
 
 - 第二臂的机器人 IP、GELLO 串口和守护进程端口必须不同；重复选择会被拒绝，已选设备标记为 `(used by another arm)`。默认端口为 50051 和 50052。
 - 向导为每臂分配下一台可用相机作为腕部相机，命名 `wrist_left`、`wrist_right`；最后一臂还会分配其余相机，例如 `front`。
@@ -217,22 +219,22 @@ real_robot_bimanual:
     state_fields: [joint_pos, gripper_pos]
 ```
 
-**守护进程（[03](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-03-daemon)）。** doctor 分别打印 `== robot 'left' ==`、`== robot 'right' ==` 和最终 `overall: 2 robots, all passed`；`--robot left` 只检查一臂。运行相同的 `python -m robot_infra.server --watchdog-s 5` 会启动两个守护进程，先显示 `starting 2 daemons from <path>: 'left' on 0.0.0.0:50051, 'right' on 0.0.0.0:50052`，随后各进程输出自己的预检查与 `serving ...`。端口来自文件的 `daemon.bind`。`--robot left` 只启动一臂；多机器人时 `--bind` 和 `--token` 会报错，应逐臂写入文件。无硬件演练由 `tests/test_bimanual_station_smoke.py` 完成，见[无硬件验证](#verified-hardware-free)。
+**守护进程（[03](zh-tutorial-03-daemon)）。** doctor 分别打印 `== robot 'left' ==`、`== robot 'right' ==` 和最终 `overall: 2 robots, all passed`；`--robot left` 只检查一臂。运行相同的 `python -m robot_infra.server --watchdog-s 5` 会启动两个守护进程，先显示 `starting 2 daemons from <path>: 'left' on 0.0.0.0:50051, 'right' on 0.0.0.0:50052`，随后各进程输出自己的预检查与 `serving ...`。端口来自文件的 `daemon.bind`。`--robot left` 只启动一臂；多机器人时 `--bind` 和 `--token` 会报错，应逐臂写入文件。无硬件演练由 `tests/test_bimanual_station_smoke.py` 完成，见[无硬件验证](#verified-hardware-free)。
 
-**录制示范（[04](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-04-record-demos)）。** 设备参数改为 `--config bimanual.yaml --teleop-device bimanual --teleop-arm-device leader_arm --robot-teleop-action-mode joint_delta --teleop-event-device keyboard`。每臂读取自己的 GELLO，任一操作员介入就记录该步，另一臂保持静止。`--max-episode-steps` 覆盖 `--real_robot_bimanual.max_episode_steps`。
+**录制示范（[04](zh-tutorial-04-record-demos)）。** 设备参数改为 `--config bimanual.yaml --teleop-device bimanual --teleop-arm-device leader_arm --robot-teleop-action-mode joint_delta --teleop-event-device keyboard`。每臂读取自己的 GELLO，任一操作员介入就记录该步，另一臂保持静止。`--max-episode-steps` 覆盖 `--real_robot_bimanual.max_episode_steps`。
 
-**基础策略（[05](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-05-base-policy)）。** BC 使用相同命令，将配置换为 `--config bimanual.yaml`。
+**基础策略（[05](zh-tutorial-05-base-policy)）。** BC 使用相同命令，将配置换为 `--config bimanual.yaml`。
 
-**HIL 训练（[07](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training)）。** 仅修改 `ENV_FLAGS`。三个智能体都会从环境动作约定推断 `num_grippers=2`，无需手动传入：
+**HIL 训练（[07](zh-tutorial-07-hil-training)）。** 仅修改 `ENV_FLAGS`。三个智能体都会从环境动作约定推断 `num_grippers=2`，无需手动传入：
 
 ```bash
 ENV_FLAGS="--config bimanual.yaml --teleop-device bimanual --teleop-arm-device leader_arm \
     --robot-teleop-action-mode joint_delta --teleop-event-device keyboard --reward-from-teleop-events"
 ```
 
-BC 基础策略无需额外设置，描述为 `checkpoint:...?algo=real_world_bc`。双臂 `hil_serl`（`rlpd_hybrid`）checkpoint 作为基础策略时需要显式指定夹爪数量：`checkpoint:<path>?algo=rlpd_hybrid&num_grippers=2`，见[提供器表](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual#base-action-providers)。
+BC 基础策略无需额外设置，描述为 `checkpoint:...?algo=real_world_bc`。双臂 `hil_serl`（`rlpd_hybrid`）checkpoint 作为基础策略时需要显式指定夹爪数量：`checkpoint:<path>?algo=rlpd_hybrid&num_grippers=2`，见[提供器表](zh-residual#base-action-providers)。
 
-**部署（[08](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy)）。** 增加 `--env-backend real_robot_bimanual`，并提供每臂连接与相机；双臂相机列表不会从训练记录自动填入：
+**部署（[08](zh-tutorial-08-deploy)）。** 增加 `--env-backend real_robot_bimanual`，并提供每臂连接与相机；双臂相机列表不会从训练记录自动填入：
 
 ```bash
 python examples/deploy_real_robot.py --checkpoint runs/bc/checkpoints/final.pt \
@@ -243,7 +245,7 @@ python examples/deploy_real_robot.py --checkpoint runs/bc/checkpoints/final.pt \
     --real_robot_bimanual.right.cameras wrist_right front
 ```
 
-无人接管部署使用 `--no-enable-teleop`，并从工作站 YAML 删除两个机器人的 `teleop:` 块。辅助部署保留这些设备配置并选择双臂输入源；任务运行可恢复已保存设置。见[教程 08](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy)。
+无人接管部署使用 `--no-enable-teleop`，并从工作站 YAML 删除两个机器人的 `teleop:` 块。辅助部署保留这些设备配置并选择双臂输入源；任务运行可恢复已保存设置。见[教程 08](zh-tutorial-08-deploy)。
 
 <a id="limits"></a>
 

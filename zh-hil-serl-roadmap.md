@@ -1,10 +1,12 @@
+> Generated from `docs/zh-CN/hil-serl-roadmap.md` at 8674326; edit the file in the repository, not this page.
+
 <a id="hil-serl-roadmap"></a>
 
 # HIL-SERL 路线图
 
-[中文入口](https://github.com/JaimeParker/real-world-rl/wiki/Home) · [English](https://github.com/JaimeParker/real-world-rl/blob/main/docs/hil-serl-roadmap.md)
+[中文入口](zh-docs) · [English](hil-serl-roadmap)
 
-本文保留历史移植记录。当前操作请使用[教程](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview)、[真机实验](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments)和[已知问题](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues)。当前实现已包含示范录制器、主从臂与双臂支持、持久 outbox/journal、回放 bundle，以及显式的自主和辅助结果。下文条目描述保留迁移时期的行为，当前支持范围请查阅上述文档。
+本文保留历史移植记录。当前操作请使用[教程](zh-tutorial-00-overview)、[真机实验](zh-real-world-experiments)和[已知问题](zh-known-issues)。当前实现已包含示范录制器、主从臂与双臂支持、持久 outbox/journal、回放 bundle，以及显式的自主和辅助结果。下文条目描述保留迁移时期的行为，当前支持范围请查阅上述文档。
 
 真机 RL 训练层（`rl_garden/real_world/`、`rl_garden/training/real_world/`、`rl_garden/envs/franka_real/`）拆入本仓库时，本页从主 `rl-garden` 仓库的 `docs/roadmaps/` 移至此处。下列路径早于拆分，尚未逐项更新。`robot_infra/...` 指现在本仓库 `robot_infra/` 下的设备层发行包，Python 包名为 `robot_infra`，从仓库根目录看路径是 `robot_infra/robot_infra/...`；它以前是同级 `rlgarden-robot-infra` 仓库。`3rd_party/hil-serl/` 指主 `rl-garden` 仓库保存的参考源码副本，本仓库不包含它。
 

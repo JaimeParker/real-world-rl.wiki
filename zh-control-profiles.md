@@ -1,8 +1,10 @@
+> Generated from `docs/zh-CN/control-profiles.md` at 8674326; edit the file in the repository, not this page.
+
 <a id="arm-control-profiles"></a>
 
 # 机械臂控制配置
 
-[中文入口](https://github.com/JaimeParker/real-world-rl/wiki/Home) · [English](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/control-profiles.md)
+[中文入口](zh-docs) · [English](control-profiles)
 
 工作站 YAML 可为每个机械臂分别声明阻抗配置：
 

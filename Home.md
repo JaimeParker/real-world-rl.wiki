@@ -1,141 +1,460 @@
-# real-world-rl 中文文档入口
+> Generated from `README.md` at 8674326; edit the file in the repository, not this page.
 
-这里提供 `docs/` 全部 20 篇文档的完整中文译文，并补充项目 README、设备层 README、ACT 说明和机械臂控制配置，共 24 篇。下方教程、专题与参考文档均链接到中文版，涵盖从配置 Franka 与 GELLO，到示范采集、基础策略、人工介入强化学习和部署的完整流程。各译文顶部的 English 链接可对照原文；命令、参数、配置键和程序输出保留原样。
+# real-world-rl
 
-另提供原生中文[双臂 Franka 与 GELLO 单机接管测试案例](https://github.com/JaimeParker/real-world-rl/wiki/zh-testing-bimanual-franka-gello-smoke)，包含新 Ubuntu 上位机安装、从 NUC 迁移、操作指南与[CSV 记录表](https://github.com/JaimeParker/real-world-rl/blob/main/docs/zh-CN/testing/bimanual-franka-gello-smoke-record.csv)。案例按一次尝试后退出组织，真机结果留待现场填写。
+**Documentation:** [English](docs) · [中文文档入口](zh-docs)
 
-项目由 `real_world_rl`（训练与环境）、`robot_infra`（设备与守护进程）和 `rl-garden`（算法依赖，Git 子模块）组成。GitHub 仓库名为 `real-world-rl`；已有本地目录可能仍叫 `rlgarden-real-world`。以下涉及的命令均从项目根目录运行。
+Real-world RL orchestration split out of
+[rl-garden](https://github.com/JaimeParker/rl-garden): `ActorLoop`/
+`LearnerLoop`/sync (SERL, HIL-SERL, residual and SiLRI variants), the
+`franka_real` and `real_robot` env backends, the `TeleopSource` registry and
+teleop intervention wrapper, and the reward-classifier data-collection tool.
 
-[中文文档索引](https://github.com/JaimeParker/real-world-rl/wiki/zh-README) · [项目说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme) · [设备层说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra)
+This package imports `rl_garden` as a normal dependency (algorithms,
+buffers, policies, the `EnvBackend`/`BasePolicy` contracts) and registers
+`franka_real` through rl-garden's `rlgarden.env_backends` entry-point group
+— no file inside the `rl_garden` package itself needs editing to add it.
+Hardware/communication code lives in this repository under
+[`robot_infra/`](robot-infra), a second, torch-free distribution
+(`rlgarden-robot-infra`) that the robot PC installs on its own
+(`pip install -e robot_infra`); `franka_real`'s own coupling to it is HTTP/JSON
+only (`FrankaBridgeClient`), no shared Python types.
 
-## 按目标选择入口
+This repository is the top level for real-robot work. It carries rl-garden as a
+git submodule under [`rl-garden/`](https://github.com/JaimeParker/real-world-rl/blob/main/rl-garden), pinned to the rl-garden commit the
+tests here pass against.
 
-| 你要做什么 | 从哪里开始 |
-|---|---|
-| 第一次把单臂设备跑起来 | [00 总览](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview) → [01 安装](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-01-install) → [02 工作站配置](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-02-station) → [03 启动与检查](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-03-daemon) |
-| 用 GELLO 采集示范 | 先读 [06 操作员指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening)，再按 [04 录制示范](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-04-record-demos) 操作 |
-| 从示范训练基础策略 | [05 BC 与 ACT](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-05-base-policy) |
-| 开始人工介入强化学习 | [06 操作员指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
-| 在已有 BC 或 ACT 上学习修正 | [残差 RL](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
-| 从不完全理想的人工介入中学习 | [SiLRI](https://github.com/JaimeParker/real-world-rl/wiki/zh-silri) → [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) |
-| 新上位机首次验证双臂 GELLO 接管 | [单机接管测试与操作指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-testing-bimanual-franka-gello-smoke) |
-| 使用双臂和两套 GELLO | [双臂环境](https://github.com/JaimeParker/real-world-rl/wiki/zh-bimanual)，其中按教程步骤列出了单臂配置的改法 |
-| 把训练结果部署到机器人 | [08 部署](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy) |
-| 恢复中断实验、核对成功率与局部接管数据 | [真机实验](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments) |
-| 设置阻抗增益与核对 SDK 支持 | [机械臂控制配置](https://github.com/JaimeParker/real-world-rl/wiki/zh-control-profiles) |
-| 排查接管、断连、数据或训练问题 | [已知问题](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues)和[设备层故障排查](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra#troubleshooting) |
-| 了解 HIL-SERL 移植历史 | [迁移路线图](https://github.com/JaimeParker/real-world-rl/wiki/zh-hil-serl-roadmap)，并对照[已知问题中的文档勘误](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues#docs-stale-items-in-hil-serl-roadmapmd) |
+## Methods
 
-## 单臂教程
+Each method is a subcommand of `python examples/train_real_world.py <method> --role {actor,learner,eval}`
+(`real_world_bc` has no roles). `residual_hil_serl` and `silri` are also registered on rl-garden's
+online registry through the `rlgarden.algorithms` entry point, so `examples/deploy_real_robot.py`
+can rebuild their agents from a checkpoint (`rl-garden-eval` cannot evaluate residual checkpoints:
+they need a base provider).
+The training, recording and deploy scripts in `examples/` are thin wrappers over console scripts of the installed package:
+`real-world-rl-train` / `python -m real_world_rl.training`, `real-world-rl-record` /
+`python -m real_world_rl.demos`, `real-world-rl-deploy` / `python -m real_world_rl.deploy`,
+plus `real-world-rl-collect-reward` / `python -m real_world_rl.reward.collect_data` for reward-classifier data.
 
-教程以一台 Franka Panda、一个夹爪、一套 GELLO 和腕部相机完成抓取放置为主线。默认使用 `real_robot` 后端和 `joint_delta` 动作模式；示范、基础策略、HIL 训练和部署需要保持同一套动作与观测约定。
-
-| 步骤与译文 | 中文导读 | 完成后应得到什么 |
+| Method | What it is | Guide |
 |---|---|---|
-| [00 总览与安全](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview) | 理解从安装到部署的流程、各台机器的职责、动作模式与当前硬件验证范围。 | 明确机器人 PC、actor 和 learner 的分工。 |
-| [01 安装](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-01-install) | 核对 Franka FCI、相机和 GELLO；配置网络、串口权限，按机器人 PC、GPU 机器和 actor 的职责安装依赖。 | 对应角色所需的软件环境。 |
-| [02 配置工作站](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-02-station) | 使用配置向导发现设备、标定 GELLO、生成 `station.yaml`；检查设备限制，再复制并调整训练预设 `hil.yaml`。 | 设备配置与训练预设，且 `--print-config` 检查通过。 |
-| [03 启动守护进程并检查](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-03-daemon) | 用 discovery 查看设备，用 doctor 检查工作站，再启动为客户端提供设备访问的 gRPC 守护进程；也可先用 fake 后端演练。 | recorder、actor 和部署程序可连接的设备服务。 |
-| [04 录制示范](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-04-record-demos) | 通过 GELLO 操作机器人，用键盘标记成功、失败和重录；完整归档所有尝试，并将成功人工步骤导出为 pkl。操作前先读第 06 篇。 | `.trajectory.sqlite3`、成功示范 `.pkl` 及配套 `.contract.json`，可选 `.trajectory.pt`。 |
-| [05 基础策略 BC 或 ACT](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-05-base-policy) | 用相同示范离线训练 BC 或 ACT，检查观测、动作和相机约定；了解 ACT 在人工介入后重新规划动作块的行为。 | 基础策略 checkpoint；BC 可单独部署，ACT 当前通过残差策略使用。 |
-| [06 人工介入操作员指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening) | 掌握接管和交还控制、成功与失败标记、`arm` 与 `ramp` 接管方式，以及每种算法如何使用人工数据。 | 能完成示范录制和 HIL 训练中的人工操作。 |
-| [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training) | 先启动 learner，再启动 actor；分别给出 `hil_serl`、BC 或 ACT 基础策略上的残差 RL、`silri` 的命令，并说明评估、日志和可选奖励分类器。 | 持久 outbox/journal、完整回放 bundle，以及自主和辅助成功率等指标。 |
-| [08 部署](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy) | 从 checkpoint 或 bundle、训练配置和实验元数据重建策略；按无人接管或保留人工辅助选择设备配置。 | 无 learner 的策略执行、显式回合结果与设备状态报告。 |
+| `serl` | Two-process SERL: actor on the robot PC, learner on the GPU box, RLPD (state or image obs). | [Running on hardware](#running-on-hardware) |
+| `hil_serl` | `serl` plus human interventions (teleop wrapper), a growing demo buffer, an optional reward classifier and a DQN gripper (`RLPDHybrid`). | [Running on hardware](#running-on-hardware), [`docs/hil-serl-roadmap.md`](hil-serl-roadmap) |
+| `residual_hil_serl` | `hil_serl` with a bounded residual on top of a frozen base policy (zero, rl-garden checkpoint or ACT); `--residual-variant continuous\|hybrid`. | [`docs/residual.md`](residual) |
+| `silri` | HIL-RL (SiLRI): actor pulled towards a learned model of the human's interventions under a state-wise Lagrange multiplier. | [`docs/silri.md`](silri) |
+| `real_world_bc` | Offline behaviour cloning over demo pkls; no actor/learner split. | [Demo and snapshot contract sidecar](#demo-and-snapshot-contract-sidecar) |
 
-建议阅读顺序：**00 → 01 → 02 → 03 → 06 → 04 → 05 → 07 → 08**。第 06 篇是录制与在线训练共用的操作说明，适合提前读并在操作时保持打开。
+## Repository layout
 
-### 机器和配置分别负责什么
+```
+real-world-rl/                   repository real-world-rl (top level)
+  pyproject.toml                 distribution real-world-rl (imports rl_garden)
+  rl-garden/                     git submodule: rl-garden, pinned to the tested commit
+  real_world_rl/                 package real_world_rl
+    loops/                       actor/learner/sync: base classes (actor, learner, sync) and one module per method (serl, hil_serl, residual, silri)
+    algorithms/ policies/        real-world algorithms and policies (residual, SiLRI, base action providers)
+    buffers/                     InterventionReplayBuffer (residual, SiLRI)
+    envs/                        env backends (franka_real, real_robot, real_robot_bimanual) and wrappers
+    teleop/ kinematics/          teleop sources; robot kinematics (numpy)
+    training/                    registry, shared args, env building, entrypoints/ (one per method); python -m entry
+    demos/ reward/               demo recording, reward-classifier data collection
+    deploy.py                    eval-only deployment of a checkpoint
+    common/ integrations/        small shared helpers; external integrations (integrations/rlinf)
+  robot_infra/                   in-repo device layer: distribution rlgarden-robot-infra (package robot_infra, torch-free)
+    pyproject.toml
+    robot_infra/                 devices, discovery, doctor, daemon, RemoteRobot
+    tests/
+  docs/                          README.md (index), tutorial/ (00-overview ... 08-deploy), bimanual.md, teleop.md, gello.md, recording-demos.md, residual.md, silri.md, hil-serl-roadmap.md
+  examples/                      train_real_world.py, deploy_real_robot.py, teleop demo and recording scripts; presets/hil_single_arm.yaml
+  configs/                       RLinf config
+  tests/
+```
 
-| 名称 | 职责 |
-|---|---|
-| 机器人 PC | 连接机械臂、夹爪、相机和 GELLO，运行 `robot_infra` 守护进程。 |
-| actor 机器 | 运行策略采样和示范录制，读取操作员键盘；通常可以和机器人 PC 共用。 |
-| learner 机器 | 在 GPU 上训练并向 actor 发布参数；也负责离线训练 BC 或 ACT。 |
-| `station.yaml` | 描述实际设备、标定、守护进程和设备侧限制；向导默认写入 `local/station.yaml`。 |
-| `hil.yaml` | 描述训练环境、相机、动作模式和连接地址，通常从单臂预设复制。 |
-| `.contract.json` | 与示范 pkl 配套，记录动作模式、维度、缩放、关节限制和状态字段等约定。 |
-| 训练目录的 `config.json` | 保存训练配置，供部署和基础策略加载时重建模型及动作、观测约定。 |
-| `experiment.json` | 记录版本化任务、控制、观测预处理、布局、部件选择与来源元数据。 |
-| `bundle_manifest.json` 与配套目录 | 原子指向模型、完整 online/demo 回放及实验元数据；恢复 learner 时保留匹配的 journal。 |
-| actor `outbox.sqlite3` | 保存待确认上传和 actor 身份；重启沿用 `run_id`、`actor_id` 与 outbox 路径。 |
+`robot_infra/` is the device-layer distribution kept inside this repository (it was the separate
+`rlgarden-robot-infra` repository; its history is preserved). It does not import `rl_garden` or
+`real_world_rl`.
 
-## 算法与概念
+Formerly `rlgarden-real-world` (package `rl_garden_real_world`, console scripts `rlgarden-real-*`); renamed in November 2026.
 
-| 方法 | 核心思路 | 适合从哪篇了解 |
+## Installation
+
+On the NUC or development machine, start in a parent directory with no venv active
+and clone with the pinned rl-garden submodule:
+
+```bash
+git clone --recurse-submodules https://github.com/JaimeParker/real-world-rl.git
+cd real-world-rl
+```
+
+From the repository root on that same machine, with no venv active, run:
+
+```bash
+bash scripts/install.sh
+source .venv/bin/activate
+```
+
+The installer creates or reuses `.venv` using `python3.10` by default, clears inherited
+`PYTHONPATH`, and installs all three local distributions in editable mode with the
+`franka-gello` and `test` extras. Without `--station`, the final doctor uses mock
+backends: this does not verify hardware. See the [hardware tutorial](tutorial-01-install)
+for station setup. To check an existing station, run on the NUC, repository root,
+with the installed `.venv` active:
+
+```bash
+bash scripts/install.sh --station local/station.yaml
+```
+
+Doctor owns dependency checks (layer 0) and hardware diagnostics. For a libfranka
+mismatch, follow its `--install-sdk` hint to select the wheel for the robot server.
+The default `franka-gello` extra retains gRPC for the optional daemon route.
+Use `--extras franka-gello,spacemouse` for both controllers, `--no-doctor` to skip
+the final check, or `--torch-index https://download.pytorch.org/whl/cpu` to install
+torch from the CPU index first. `bash scripts/install.sh --help` lists all options.
+
+`rl_garden==0.0.1` and `rlgarden-robot-infra==0.0.1` are supplied by the same pip
+invocation from the local checkout; these versions are not commit locks. Development
+uses the pinned `rl-garden/` submodule. An isolated `pip install .` may not resolve
+these internal packages from a public index. For an existing checkout with an
+uninitialized submodule, run `git submodule update --init` on the NUC/development
+machine, from the repository root (no venv required), then retry the installer.
+
+On the robot PC only the device layer is needed (see [`robot_infra/README.md`](robot-infra)):
+`pip install -e robot_infra` (plus the extras for your hardware, e.g. `'robot_infra[franky,grpc]'`).
+`pyspacemouse` (`--teleop-device spacemouse`) is imported lazily and installed only where the device is used.
+
+## Tests
+
+No hardware or network is needed; the tests use fake robots and teleops. Run them from the
+repository root, after the editable install above or with the three source trees on `PYTHONPATH`:
+
+```bash
+python -m pytest tests robot_infra/tests
+PYTHONPATH=.:rl-garden:robot_infra python -m pytest tests robot_infra/tests   # without installing
+```
+
+rl-garden's own suite runs inside the submodule (see `rl-garden/.agents/runbooks/testing.md`).
+
+## Running on hardware
+
+**New to the hardware?** The [tutorial](tutorial-00-overview) (index:
+[docs/README.md](docs)) is a first-day walkthrough for one Franka arm with a GELLO leader
+arm: station setup, demo recording, BC and ACT, HIL-SERL / residual / SiLRI, and deployment; two
+arms are in [docs/bimanual.md](bimanual#two-arms-the-tutorial-steps). This section is the
+reference.
+
+Everything below drives a `real_robot` env (any `robot_infra` robot). `franka_real` (the HTTP
+bridge) is always cartesian 7-D and is not covered here. Install this package
+(`pip install -e rl-garden -e robot_infra -e .`) so that the `real_robot` backend is registered through the
+`rlgarden.env_backends` entry point; without it `--env-backend real_robot` fails with
+`Unknown env backend 'real_robot'`.
+Two arms as one env: `--env-backend real_robot_bimanual`, see [`docs/bimanual.md`](bimanual).
+
+### Robot daemon
+
+The robot daemon runs on the robot PC (see the robot_infra README,
+[How to Start](robot-infra#how-to-start)):
+
+```bash
+python -m robot_infra.setup                  # writes ./local/station.yaml (the setup wizard)
+python -m robot_infra.server --watchdog-s 5  # serves it: no --config needed
+```
+
+The [setup wizard](robot-infra#setup-wizard) writes the station yaml of a Franka station
+(one daemon process per robot for a two-arm station). A hand-written robot yaml is served with
+`python -m robot_infra.server --config robot.yaml --bind 0.0.0.0:50051 --watchdog-s 5`.
+
+The daemon idles a servoing arm that gets no action for `--watchdog-s` (default 0.5 s), and the
+env enters servo mode at the end of `reset()`. If the first policy step after a reset can take
+longer than that (first inference, a busy learner), raise `--watchdog-s`; otherwise the first
+`step()` fails with `DeviceFault: the daemon watchdog stopped the arm ...`.
+
+### Configuring the env
+
+Cameras and image size come from the observation group, not from `--real_robot.*`:
+`--obs.rgb wrist --obs.image-size 128 128` (a remote robot only reports its camera sizes after
+connecting, so `--obs.image-size` is required with cameras). `--real_robot.cameras` is filled
+in from `--obs.rgb`; setting it to something else raises `ObservationContractError`.
+`--real_robot.joint_limits` is a list of `[lo, hi]` pairs, which the command line cannot
+express (it flattens them); give it in a YAML preset passed with `--config`, which any
+`train_real_world.py` run accepts (`--print-config` validates it without touching the robot).
+
+The single-arm preset is
+[`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml) (`joint_delta`, one
+128 x 128 `wrist` camera, the daemon at `127.0.0.1:50051`); copy it to `hil.yaml` and edit
+`remote` and `obs.rgb` ([tutorial 02](tutorial-02-station#the-env-preset-hilyaml)). A
+`joint_abs` preset changes the mode and adds the limits:
+
+```yaml
+real_robot:
+  action_mode: joint_abs
+  joint_limits: [[-2.8, 2.8], [-1.7, 1.7], [-2.8, 2.8], [-3.0, -0.1], [-2.8, 2.8], [0.0, 3.7], [-2.8, 2.8]]
+```
+
+### Action contract
+
+`action_mode` fixes what a normalized action in [-1, 1] means; a trailing gripper dimension is
+added when `gripper_in_action` is true (the default).
+
+| `action_mode` | arm action | `joint_limits` | needs |
+|---|---|---|---|
+| `cartesian_delta` | 6-D twist: xyz scaled by `xyz_scale_m`, rotation by `rot_scale_rad` | optional | `tcp_pose` in the state |
+| `joint_delta` | `num_joints` deltas scaled by `joint_scale_rad` | optional (clips) | `joint_pos` |
+| `joint_abs` | `num_joints` values mapped linearly onto `joint_limits` | **required** (the mapping is built at construction) | `joint_pos`, and the robot must report `max_delta_per_step.joint_rad` |
+
+hil_serl (`--env-backend real_robot`) also checks the teleop source against this contract when
+the env is built (`TeleopInterventionWrapper`):
+
+| teleop `action_mode` | gripper | support |
 |---|---|---|
-| `serl` | actor 与 learner 分进程运行，通过 RLPD 学习，可使用状态或图像观测。 | [项目说明中的上机参考](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme#running-on-hardware) |
-| `hil_serl` | 在 SERL 上加入人工接管、持续增长的示范缓冲区、可选奖励分类器，以及连续无夹爪或混合夹爪策略。 | [07 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-07-hil-training)、[迁移路线图](https://github.com/JaimeParker/real-world-rl/wiki/zh-hil-serl-roadmap) |
-| `residual_hil_serl` | 冻结基础策略，学习有界修正；执行动作由基础动作与缩放后的残差相加并裁剪得到。 | [残差 RL 与人工介入](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual) |
-| `silri` | 学习人工行为模型，再用随状态变化的拉格朗日乘子约束策略与人工行为的距离；人工行为越分散，约束容许范围越大。 | [HIL-RL 与 SiLRI](https://github.com/JaimeParker/real-world-rl/wiki/zh-silri) |
-| `real_world_bc` | 直接从示范进行离线行为克隆，可作为部署基线或残差策略的基础。 | [05 基础策略](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-05-base-policy) |
+| `cartesian_delta` | yes | supported (spacemouse / pico / the robot's teleop part) |
+| `joint_delta` / `joint_abs` | yes | supported through `--teleop-device robot` (the robot yaml's `teleop:` section), `leader_arm` / `gello` (a GELLO) and, for two arms, `bimanual` |
+| any compatible mode | no (`gripper_in_action=false`) | supported by continuous HIL RLPD, continuous residual and continuous SiLRI; hybrid/discrete-gripper variants require at least one gripper |
 
-### 残差 RL
+### Safety limits
 
-[residual.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual) 解释组合动作 `clamp(a_base + scale * u, -1, 1)`、`continuous` 与 `hybrid` 变体、`zero` / `checkpoint:` / `act:` 基础策略提供器、人工介入数据、BC 辅助损失和预热流程。需要调整修正幅度、夹爪控制或 ACT 动作块同步时读这一篇。
+The limits live in the robot yaml on the robot PC (`safety_box`, `joint_limits`,
+`max_delta_per_step`) and are enforced by the daemon; the env can only be **tighter**:
 
-残差 learner 使用 actor 保存的 `base_actions` 与 `next_base_actions`。普通录制 pkl 缺少这些字段时，默认会被拒绝；`--allow-base-less-demos` 会用零基础动作补齐，使用前先读该文的 [人工介入](https://github.com/JaimeParker/real-world-rl/wiki/zh-residual#human-intervention) 一节。
+- After connecting (at the first `reset()`), an unset `safety_box` / `joint_limits` /
+  `home_joints` is inherited from the robot. An env limit looser than the robot's raises
+  `DeviceFault` on that first reset; tighten the env value or loosen the yaml.
+- A `joint_abs` env additionally requires the robot to report `max_delta_per_step.joint_rad`,
+  because consecutive `joint_abs` actions can jump across the whole joint range. This holds for
+  every entry point (hil_serl, deploy). A robot without it fails the first reset with
+  `DeviceFault: action_mode joint_abs needs the robot's per-step joint limit ...`.
+- `info["safety_clips"]` of `step()` is the cumulative number of servo commands the device
+  clipped. It is refreshed every 10 steps (it costs a daemon round trip) and is `None` when the
+  robot cannot report it. A rising count means the policy keeps asking for targets outside the
+  limits. `reset()` homes with `move_to_joints`, so a `home_joints` outside the robot's limits
+  raises `SafetyViolation` there.
 
-### SiLRI
+### Teleoperation
 
-[silri.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-silri) 解释 actor、critic、人工行为模型、状态相关乘子和离散夹爪头，以及损失、预训练、行为模型刷新、数据流、超参数和相对参考实现的差异。需要理解人工介入如何约束策略，或调整学习和刷新节奏时读这一篇。
+The HIL methods (`hil_serl`, `residual_hil_serl`, `silri`) take human interventions through a
+`TeleopSource` selected with `--teleop-device` (`pico`, `spacemouse`, `robot`, `fake`, `gello`,
+`leader_arm`, `keyboard`, `leader_cartesian` or, for two arms, `bimanual`; `spacemouse_twist` is
+the raw-twist SpaceMouse of the sim examples, not for real robots). Only the actor and
+eval processes open the device; the learner builds its env with the teleop wrapper disabled, so no
+HID or ZMQ device is opened on the GPU box. `--teleop-device spacemouse` is a SpaceMouse on the
+actor's machine, driven through the device layer's `SpaceMouseTeleop` (needs `pyspacemouse>=2,<3`).
+The `TeleopSource` contract, the `info` keys the wrapper writes (`intervene_action`, `policy_action`,
+`intervened`, `intervention_onset`, `human_episode_end`, `teleop_events`), the demo and recording
+scripts, and how to add a device are in [`docs/teleop.md`](teleop).
 
-### 遥操作接口
+### Teleop (`--teleop-device robot`)
 
-[teleop.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-teleop) 是遥操作总参考，覆盖 `TeleopSource` 协议、设备注册、介入包装器写入的 `info` 字段，以及新增设备的方式。设备包括 Pico、SpaceMouse、机器人自身的 teleop 部件、GELLO、键盘和双臂组合；还包含 `leader_cartesian` 的关节到笛卡尔动作映射、Pico 数据格式和 WSRL 数据录制。
+hil_serl can take interventions from the teleop part of the robot itself (the robot yaml's
+`teleop:` section: SpaceMouse, a GELLO leader arm or the `fake` backend), served by the daemon. For
+leader arms (`--teleop-device leader_arm`/`gello`, onset policies, event devices) see
+[Leader arms (GELLO)](teleop#leader-arms-gello).
+`--teleop-options-yaml PATH` supplies device options the CLI has no flags for (GELLO port and
+calibration, SpaceMouse index, daemon address), and `--teleop-event-device keyboard|stdin` takes
+the intervention toggle and events from a second device; both are described in
+[`docs/teleop.md`](teleop).
+`--teleop-device spacemouse` opens a SpaceMouse on the actor's own machine through the same
+device-layer `SpaceMouseTeleop` instead (no robot yaml `teleop:` section needed): button 0 takes
+over and hands back, button 1 toggles the gripper, the puck is a velocity through the cartesian
+command tracker, and the labels come from `--teleop-event-device stdin`. The device
+table, the `TeleopSource` contract and how to add a device are in [`docs/teleop.md`](teleop).
+For `--teleop-device robot`:
 
-选择 GELLO 接入方式时，`leader_arm` 从机器人 PC 的守护进程读取，`gello` 直接打开 actor 机器上的设备，`leader_cartesian` 用于 `franka_real` 的笛卡尔动作路径。具体选项见[主从臂说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-teleop#leader-arms-gello)。
+- `cartesian_delta` actions pass through as they are; `joint_abs` is normalized onto
+  `joint_limits`; `joint_delta` becomes `(q_leader - q_follower) / joint_scale_rad` (needs
+  `joint_pos` in `state_fields`).
+- A teleop gripper `g` in [0, 1] becomes `2g - 1`. A teleop without a gripper holds the gripper
+  action last sent to the env (open, +1, right after a reset), so taking over the arm does not
+  drop a grasped object.
+- A teleop `episode_end` event ends the episode as `truncated` and sets
+  `info["human_episode_end"]`; events pressed while the robot homes during `reset()` are dropped.
+  A teleop read failure stops the actor (`DeviceFault`) instead of silently dropping the
+  intervention.
+- A remote robot only reports its teleop part once connected, so declare it with
+  `--robot-teleop-action-mode {cartesian_delta,joint_abs,joint_delta}` (and
+  `--no-robot-teleop-has-gripper` for a device without a gripper). The declaration is checked
+  against the real part on connect and a mismatch raises `DeviceFault`.
+- A configured teleop must be present for the robot to connect. For unattended deployment, use
+  `--no-enable-teleop` and a robot YAML without `teleop:`; keep the devices for assisted deployment.
 
-### 双臂环境
+Hardware-free try-out with the fake teleop (robot yaml; `on_end: loop` repeats the script so
+episodes keep ending):
 
-[bimanual.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-bimanual) 说明如何把两个机器人组合成 `real_robot_bimanual`，包括逐臂配置、两个守护进程、观测拼接、双 GELLO 接管、示范录制、训练和部署。动作布局为 `[左臂动作, 右臂动作, 左夹爪, 右夹爪]`；两臂共用动作模式等约定，相机名称需要唯一。
+```yaml
+teleop:
+  name: leader
+  backend: fake
+  options:
+    action_space: joint_abs
+    num_joints: 7
+    has_gripper: true
+    on_end: loop
+    script:
+      - {action: [0, 0, 0, 0, 0, 0, 0], active: false, hold: 5}
+      - {action: [0.1, 0, 0, -1.5, 0, 1.5, 0.7], gripper: 0.0, active: true, hold: 5}
+      - {events: {episode_end: true}}
+```
 
-单臂流程迁移到双臂时，按该文的 [双臂教程步骤](https://github.com/JaimeParker/real-world-rl/wiki/zh-bimanual#two-arms-the-tutorial-steps) 逐步修改。当前每臂分别执行设备限制，双臂之间的碰撞检查尚待实现。
+### Deploy
 
-### HIL-SERL 迁移路线图
+```bash
+python examples/deploy_real_robot.py --checkpoint runs/.../checkpoints/checkpoint_<step>.pt \
+    --algo rlpd_hybrid --real_robot.remote ROBOT_PC:50051 --real_robot.token T \
+    --episodes 5 --max-steps-per-episode 100
+```
 
-[hil-serl-roadmap.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-hil-serl-roadmap) 保留从 HIL-SERL 移植时的功能对照、已落地工作、待迁移能力及默认行为差异，适合追溯设计与移植过程。部分路径与状态保留了历史写法；录制器、双臂夹爪、主从臂以及部分默认参数的过时描述已列在[文档勘误](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues#docs-stale-items-in-hil-serl-roadmapmd)中，当前使用方式请结合对应专题和教程阅读。
+(`--algo rlpd` for a serl checkpoint, `rlpd_hybrid` for hil_serl, `real_world_bc` for a
+`real_world_bc` run, `residual_hil_serl` / `residual_hil_serl_hybrid` and `silri` as in their
+sections below; `--env-backend real_robot_bimanual` for a two-arm run, see
+[`docs/bimanual.md`](bimanual#deploy).) The training run's
+`config.json` (next to `checkpoints/`) is the source of truth for the action/observation
+contract:
 
-## 硬件与数据参考
+- The deploy env takes `action_mode`, `gripper_in_action`, `num_joints`, `joint_limits`,
+  `xyz_scale_m`, `rot_scale_rad`, `joint_scale_rad`, `state_fields`, `image_size`, `control_hz`
+  and task/control/preprocessing settings from the run. Station-owned reset facts and episode caps
+  can be adjusted for deployment. It re-applies the run's observation wrappers by itself:
+  `obs.frame_stack` (stacking the run's `classifier_image_keys`) and `convert_obs_rotation`.
+  `--real_robot.*` only supplies connection fields (`robot`, `remote`, `token`, `home_joints`,
+  `safety_box`, `reset_settle_s`, ...).
+- A contract field given on the CLI that differs from the run's is an error (exit with a
+  `ValueError`: `--real_robot.* contradicts the training run's real_robot config ...`).
+  **Limitation:** a CLI value equal to the dataclass default cannot be told apart from an unset
+  one, so `--real_robot.action_mode cartesian_delta` against a `joint_abs` run silently uses
+  the run's `joint_abs`.
+- Runs without a `real_robot` config (older runs, `franka_real`) fall back to the CLI with a
+  warning, and the contract is then not verified.
+- A `DeviceError` (daemon unreachable, watchdog, safety) prints its message and hint and exits
+  with code 2.
+- The daemon's `--jpeg-quality` is not part of the run's config: start the deploy daemon with
+  the same value (or none) the training daemon used.
+- Deployment accepts `bundle_manifest.json` or a standalone `.pt`. `enable_teleop` defaults to
+  true; an active task or explicit `--teleop-device` composes the operator setup. Use
+  `--no-enable-teleop` for an unattended run. Classifiers/tasks can provide explicit outcomes;
+  primary `success_rate` means autonomous success over completed episodes. See
+  [tutorial 08](tutorial-08-deploy) for both deployment modes.
 
-| 文档 | 中文导读 |
-|---|---|
-| [GELLO 硬件到 HIL 训练](https://github.com/JaimeParker/real-world-rl/wiki/zh-gello) | 总线适配器、供电、串口权限、波特率与延迟设置，关节方向、偏移和扳机标定，机器人 YAML、录制和训练示例；末尾列出硬件待验证项与主臂跟随设想。 |
-| [真机实验与恢复](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments) | 持久上传、bundle/journal 恢复边界、成功率口径、部件掩码、完整轨迹归档和版本化任务与观测。 |
-| [机械臂控制配置](https://github.com/JaimeParker/real-world-rl/wiki/zh-control-profiles) | 工作站阻抗参数、逐臂覆盖、SDK 能力检查与生效元数据。 |
-| [示范录制参数与文件格式](https://github.com/JaimeParker/real-world-rl/wiki/zh-recording-demos) | recorder 参数、起始姿态容差、接管同步步骤的处理、成功回合筛选，以及 pkl transition 字段和 `.contract.json`；适合查参数和数据加载问题。 |
-| [旧版上机入口](https://github.com/JaimeParker/real-world-rl/wiki/zh-getting-started-hardware) | 保留旧链接，把原有上机章节映射到新教程；从旧书签进入时可用它找到对应步骤。 |
-| [完整中文文档索引](https://github.com/JaimeParker/real-world-rl/wiki/zh-README) | 完整翻译原文索引，按教程、概念与参考组织，与本页互相导航。 |
+### Residual RL (`residual_hil_serl`)
 
-`docs/` 之外的相关参考：
+`residual_hil_serl` trains a bounded residual `clamp(base + scale * u, -1, 1)` on top of a
+frozen base policy (`--base-provider zero | checkpoint:<path>?algo=<name> | act:<path>`),
+with hil_serl's actor / learner / eval roles, demo buffer and interventions. Human control can
+select parts; the optional BC term uses actual human dimensions with nonzero residual scales.
+`--residual-variant continuous` (`ResidualRLPD`) puts the residual on every action dim,
+`hybrid` (`ResidualRLPDHybrid`) on the arm dims with the DQN gripper. Only the actor, eval
+and deploy build the base policy; deploy rebuilds it from the checkpoint metadata
+(`--algo residual_hil_serl` or `residual_hil_serl_hybrid`). See
+[`docs/residual.md`](residual).
 
-- [项目 README](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme)：安装、各方法入口、动作约定、设备限制、部署、示范约定，以及 fake 机器人的端到端演练。
-- [robot_infra README](https://github.com/JaimeParker/real-world-rl/wiki/zh-robot-infra)：设备层、工作站向导、discovery、doctor、守护进程和故障排查。
-- [单臂训练预设](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：复制为 `hil.yaml` 后修改连接地址和相机等配置。
-- [双臂工作站示例](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/station.bimanual.example.yaml)：了解逐臂设备与守护进程配置。
-- [rl-garden 子模块](https://github.com/JaimeParker/real-world-rl/tree/main/rl-garden)：算法和模型依赖；另见 [ACT 完整中文说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-act)，包含从轨迹 pkl 训练、数据约定和引用。
+### HIL-RL (`silri`)
 
-## 操作时常查的规则
+`silri` implements HIL-RL / SiLRI (arXiv 2512.24288): an actor-critic whose actor is pulled
+towards a learned Gaussian model of the human's interventions under a state-wise Lagrange
+multiplier, so consistent human behaviour constrains the policy and inconsistent behaviour
+leaves it to the critic. Same actor / learner / eval roles, teleop devices and demo pkls as
+hil_serl; the learner pretrains on the demo buffer, refreshes the human model as
+interventions arrive, and the actor tags the transition before each takeover
+(`intervention_onset`). Deploy with `--algo silri`. See [`docs/silri.md`](silri).
 
-| 场景 | 要点 | 详细说明 |
-|---|---|---|
-| 人工接管 | Space 切换接管；`s` 标记成功，`f` 标记失败，`r` 在 recorder 中重录，Esc 结束回合。 | [06 操作员指南](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening) |
-| 录制成功示范 | 在仍然接管时按 `s`，才能将成功的终止步骤写入示范。 | [04 录制示范](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-04-record-demos) |
-| 训练奖励 | 教程默认无任务的 `real_robot` 奖励为 0；可通过版本化任务、`--reward-from-teleop-events` 或奖励分类器提供奖励。recorder 默认启用按键奖励。 | [奖励来源](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening#where-the-reward-comes-from) |
-| 动作模式 | `joint_delta`、`joint_abs`、`cartesian_delta` 含义不同；示范、基础策略和训练环境的模式、缩放与状态字段需要一致。 | [动作约定](https://github.com/JaimeParker/real-world-rl/wiki/zh-project-readme#action-contract) |
-| 绝对关节动作 | `joint_abs` 需要 `joint_limits` 以及设备报告的 `max_delta_per_step.joint_rad`；关节限制成对列表放在 YAML 中配置。 | [02 工作站配置](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-02-station) |
-| 健康检查 | doctor 会连接设备，安排在同一机器人守护进程启动前执行，避免设备占用冲突。 | [03 启动与检查](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-03-daemon) |
-| watchdog | 教程使用 `--watchdog-s 5` 为 reset 后首次推理留出时间；结合设备响应和[启动与退出](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments#startup-and-shutdown)选择实际值。 | [03 守护进程](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-03-daemon) |
-| 评估与部署 | 自主成功率仅计未被动作接管的成功，以全部已完成回合为分母；只按标注键不算动作介入。无人接管部署使用 `--no-enable-teleop` 和无 `teleop:` 的 YAML；辅助部署保留设备。 | [06 操作说明](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-06-intervening)、[08 部署](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-08-deploy) |
+### Demo and snapshot contract sidecar
 
-## 已知问题与验证范围
+The hil_serl learner's buffer and demo-buffer snapshots get a `<name>.contract.json` next to
+each pkl (`transitions_N.pkl` -> `transitions_N.contract.json`); `--demo-dataset-paths` pkls
+are read together with their sidecar. One line of sorted JSON:
 
-[known-issues.md](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues) 汇总首次真机运行可能遇到的问题及修复状态。当前仍需注意：
+```json
+{"action_mode": "joint_abs", "arm_action_dim": 7, "gripper_in_action": true, "joint_limits": [[-2.8, 2.8], ...], "joint_scale_rad": 0.05, "num_joints": 7, "rot_scale_rad": 0.1, "state_fields": ["joint_pos", "gripper_pos"], "xyz_scale_m": 0.02}
+```
 
-| 编号 | 问题 | 当前处理要点 |
-|---|---|---|
-| S8 | 普通非残差 `joint_abs` 策略尚无基于实测姿态的启动保持。 | actor 已等待初始参数，但初始快照仍可能未训练；首次调试采用教程的 `joint_delta` 路径。 |
-| S3 | 接管时扳机状态与夹爪不同，可能立即松开物体。 | 接管前先让扳机状态匹配夹爪状态。 |
+On load the sidecar is compared with the env's contract (floats with `allclose`). A mismatch
+raises `ValueError: ... recorded action contract does not match the env's (differs in
+['joint_limits']) ...`. A sidecar written before the scales and limits existed is checked on the
+keys it has, with a warning. A pkl without a sidecar is checked for the action width only, with
+a warning (`... has no action-contract metadata (<name>.contract.json missing) ...`).
 
-S1、S2、S4、S5、S6、S7 已关闭：免 reset 数据路由、同步步骤监督过滤、完整回放恢复、独立持久接收、退出排空，以及自主/辅助成功率均已有对应实现。恢复请按[真机实验](https://github.com/JaimeParker/real-world-rl/wiki/zh-real-world-experiments)保留匹配的 bundle、journal 和 actor outbox。SQLite WAL 使用 `synchronous=NORMAL`，覆盖进程崩溃恢复，操作系统崩溃或断电可能损失最新提交。
+### End-to-end try-out with the fake robot
 
-仓库当前说明的验证范围为 fake 设备测试。Franka 与 GELLO 真机链路、硬件延迟和标定、真实示范上的 ACT、真实图像上的奖励分类器，以及 `leader_cartesian` 运动学仍需上机验证。首次运行前按[教程总览](https://github.com/JaimeParker/real-world-rl/wiki/zh-tutorial-00-overview#safety)检查工作区和设备限制，具体状态见[已知问题](https://github.com/JaimeParker/real-world-rl/wiki/zh-known-issues)。
+One machine, no hardware (verified in the project container; the training runs are short and
+the policy is untrained). Robot PC side, with a fake-backend `robot.yaml` of type `franka`
+(`arm_backend: fake`, `gripper: {backend: fake}`, a fake camera named `wrist`, joint limits and
+`max_delta_per_step: {xyz_m: 0.05, joint_rad: 0.1}` as in the robot_infra example yaml, and the
+fake teleop above):
+
+```bash
+python -m robot_infra.server --config robot.yaml --bind 127.0.0.1:50061 --token T \
+    --jpeg-quality 90 --watchdog-s 5 --no-preflight
+```
+
+Learner and actor (two terminals; `hil.yaml` is the preset above with `remote: 127.0.0.1:50061`,
+`token: T`, and the `joint_abs` mode and limits):
+
+```bash
+COMMON="--config hil.yaml --teleop-device robot --robot-teleop-action-mode joint_abs \
+    --log-dir runs --log-type none --exp-name smoke --batch-size 16 --learning-starts 32 \
+    --buffer-size 2000 --checkpoint-freq 10 --sync-host 127.0.0.1 --sync-port 6055 --publish-freq 10"
+python examples/train_real_world.py hil_serl --role learner $COMMON
+python examples/train_real_world.py hil_serl --role actor $COMMON
+```
+
+Stop both with Ctrl-C. The learner writes `runs/smoke/config.json` and
+`runs/smoke/checkpoints/checkpoint_<update>.pt`. Then deploy the last checkpoint:
+
+```bash
+python examples/deploy_real_robot.py --checkpoint runs/smoke/checkpoints/checkpoint_<update>.pt \
+    --algo rlpd_hybrid --real_robot.remote 127.0.0.1:50061 --real_robot.token T \
+    --episodes 2 --max-steps-per-episode 15
+```
+
+which prints one `[deploy] episode=... steps=15 ... health_ok=True` line per episode and a
+`[deploy] summary ...` line. On real hardware the same commands apply with the daemon on the
+robot PC, `--bind 0.0.0.0:50051`, the real `ROBOT_PC:50051`, `--sync-host` set to the learner's
+reachable address, and a real `control_hz`.
+
+Two-process real-robot training for SERL (state-only or image) uses the same flags:
+
+```bash
+python examples/train_real_world.py serl --role learner ...
+python examples/train_real_world.py serl --role actor --env-backend real_robot \
+    --real_robot.remote ROBOT_PC:50051 --real_robot.num_joints 7 \
+    --obs.rgb wrist --obs.image-size 128 128 ...
+```
+
+(the `serl` real-robot flags were only checked with `--print-config`; no `serl` run was done.)
+
+RLinf: start from
+[`configs/rlinf/realworld_rlgarden_franka.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/configs/rlinf/realworld_rlgarden_franka.yaml).
+The package must be importable in the Ray env-worker process, and RLinf kills
+any roscore running on the env node.
+
+**RLinf**: RLinf drives this package through Gymnasium registration, not
+through rl-garden's adapter. In an RLinf real-world config set the env block's
+`env_type: real` and `init_params.id:
+"real_world_rl.integrations.rlinf.register:RLGardenReal-v0"`; RLinf's
+`RealWorldEnv` then `gym.make`s `RealRobotEnv` (one robot per env worker) with
+`override_cfg` as its config. See
+[`configs/rlinf/realworld_rlgarden_franka.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/configs/rlinf/realworld_rlgarden_franka.yaml)
+for the env block and its hazards, and `tests/test_rlinf_registration.py` for
+the contract. rl-garden's Pattern-A RLinf adapter
+(`rl_garden/integrations/rlinf/{sac_actor,sac_rollout}.py`) runs RLinf's own
+env worker and has no real-robot or image path, so it cannot drive this
+package.
+
+Run training with `python examples/train_real_world.py serl --role ...`
+(see that file's module docstring for the two-process actor/learner launch
+shape). See [`docs/teleop.md`](teleop) for the teleop demo/recording
+workflow, and [`docs/hil-serl-roadmap.md`](hil-serl-roadmap) for what
+HIL-SERL capability was and wasn't migrated, and why.
+
+
+Experiment recovery, autonomous/assisted metrics, part takeover and trajectory archives are
+documented in [Real-world experiments](real-world-experiments). Human action masks
+keep partial demonstrations aligned through BC, residual and SiLRI training; no-gripper
+HIL configurations use continuous policies. Hardware validation remains pending.
+
+Current learner recovery uses `bundle_manifest.json` together with its checkpoint directory and
+SQLite journal. Actor uploads use a persistent outbox; keep actor identity/path across a restart.
+Selected parts and observation preprocessing enter the experiment contract. See
+[tutorial 07](tutorial-07-hil-training#resume-an-interrupted-run) and
+[Arm control profiles](control-profiles).
+
+## Chinese translations
+
+[中文文档](zh-docs)
