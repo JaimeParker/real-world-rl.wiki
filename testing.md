@@ -1,4 +1,4 @@
-> Generated from `docs/testing/README.md` at 85ab529; edit the file in the repository, not this page.
+> Generated from `docs/testing/README.md` at d3cf6c1; edit the file in the repository, not this page.
 
 # Hardware session checklists
 

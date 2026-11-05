@@ -1,4 +1,4 @@
-> Generated from `docs/getting-started-hardware.md` at 85ab529; edit the file in the repository, not this page.
+> Generated from `docs/getting-started-hardware.md` at d3cf6c1; edit the file in the repository, not this page.
 
 # Getting started on hardware
 
