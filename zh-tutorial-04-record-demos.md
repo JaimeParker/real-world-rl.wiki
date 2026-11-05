@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/04-record-demos.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/04-record-demos.md` at bc5a7d2; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/04-record-demos.md -->
 
@@ -19,6 +19,16 @@
 主预设为 [`examples/presets/gello_cartesian.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/gello_cartesian.yaml)：仅状态、`cartesian_delta`、50 Hz、`xyz_scale_m: 0.05`、`rot_scale_rad: 0.3`，其 robot 映射在 NUC 直接连接 franky。先填入现场值，示例工作空间不等于工位批准。无实体 Hand 时在 robot 映射设 `gripper: null`，环境设 `gripper_in_action: false`。
 
 `teleop_options_yaml` 指向仓库根的 `gello_leader.yaml`。在该本地选项文件写 `robot_yaml: gello_station.yaml`。后者须是只描述 leader 的本地机器人 YAML：`type: franka`、独立 `name`、`arm_backend: fake`、`gripper: null`、`cameras: []`，加上已配置的 GELLO `teleop:`（串口与标定）。不要指向实臂 follower station，因为该输入源会连接整份 leader YAML，导致重复连接实臂。标定和其他本地 leader 配置见 [gello.md](zh-gello)。
+
+录制前，在同一 NUC、仓库根、工作站 `.venv` 激活时，先结束直接占用机械臂的进程。运行 `rwrl status`，手动拖到期望 home 后退出 guiding 模式；在下方 recorder 使用的同一预设中保存并验证 home：
+
+<!-- tutorial-test: skip -->
+```bash
+rwrl --preset examples/presets/gello_cartesian.yaml home set
+rwrl --preset examples/presets/gello_cartesian.yaml --yes home go
+```
+
+这是 `env.reset()` 会解析到的同一个 home。验证会移动机械臂并执行 `task.reset.gripper`，跳过其他 reset 阶段。`home set` 用 PyYAML 重写此预设，注释会丢失，原文件保存为 `examples/presets/gello_cartesian.yaml.bak`。见 [rwrl home](zh-cli#home-resolve-save-and-move)。
 
 <a id="record-with-gello"></a>
 

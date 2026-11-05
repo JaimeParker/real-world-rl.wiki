@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/03-daemon.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/03-daemon.md` at bc5a7d2; edit the file in the repository, not this page.
 
 # 3. Process layout and optional daemon
 
@@ -49,6 +49,20 @@ can start both from the station file.
 *If not:* follow the named preflight hint in [01](tutorial-01-install). Do not run doctor
 against the same devices while a recorder, actor or daemon owns them: the device
 claim and handshake will conflict.
+
+To check the connection after starting the daemon, open another terminal on
+this **NUC**, at the **repository root**, with the **station `.venv` active**:
+
+<!-- tutorial-test: skip -->
+```bash
+rwrl status
+```
+
+With `daemon:` declared in `local/station.yaml`, expect
+`connection: daemon HOST:PORT`. On the main route, with no daemon declaration
+and no recorder/actor holding the arm, the same command reports
+`connection: direct franky`. A declared but unreachable daemon is an error;
+see [rwrl connection ownership](cli#connection-ownership).
 
 ## Point the remote actor at the NUC
 

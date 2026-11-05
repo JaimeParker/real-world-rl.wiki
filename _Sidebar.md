@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at 8674326; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at bc5a7d2; edit the file in the repository, not this page.
 
 ## English
 
@@ -28,12 +28,14 @@
 - [rlgarden-robot-infra](robot-infra)
 - [Arm control profiles](control-profiles)
 - [Two arms as one env (`real_robot_bimanual`)](bimanual)
+- [rwrl: station command line](cli)
 
 ## 中文 / Chinese
 
 - [文档索引](zh-README)
 - [基于 Transformer 的动作分块 ACT](zh-act)
 - [将两条机械臂组合成一个环境（`real_robot_bimanual`）](zh-bimanual)
+- [rwrl：工作站命令行](zh-cli)
 - [机械臂控制配置](zh-control-profiles)
 - [real-world-rl 中文文档入口](zh-docs)
 - [GELLO 主臂 从硬件到 HIL 训练](zh-gello)

@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/03-daemon.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/03-daemon.md` at bc5a7d2; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/03-daemon.md -->
 
@@ -37,6 +37,15 @@ python -m robot_infra.server --config local/station.yaml --watchdog-s 5
 *应该看到：* preflight doctor 后打印服务地址和部件。保持终端打开；Ctrl-C 停守护进程。多臂 station 每臂启动一个独立端口进程，launcher 可从同一文件同时启动。
 
 *否则：* 按 [01](zh-tutorial-01-install) 的 preflight 提示处理。recorder、actor 或守护进程占设备时不要对同设备跑 doctor，否则 claim 和握手冲突。
+
+daemon 启动后，在同一 **NUC** 打开另一终端，进入**仓库根目录**并激活**工作站 `.venv`**，检查连接：
+
+<!-- tutorial-test: skip -->
+```bash
+rwrl status
+```
+
+`local/station.yaml` 声明 `daemon:` 时应显示 `connection: daemon HOST:PORT`。主线无 daemon 声明、也无 recorder/actor 占臂时，同一命令显示 `connection: direct franky`。声明了 daemon 但不可达会报错，见 [rwrl 连接归属](zh-cli#connection-ownership)。
 
 <a id="point-the-remote-actor-at-the-nuc"></a>
 

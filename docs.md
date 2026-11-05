@@ -1,4 +1,4 @@
-> Generated from `docs/README.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/README.md` at bc5a7d2; edit the file in the repository, not this page.
 
 # Documentation Index
 
@@ -38,6 +38,7 @@ Flags, file formats and hardware details.
 - [GELLO leader arm: hardware, calibration, robot yaml](gello)
 - [Recording demos: recorder flags and the pkl format](recording-demos)
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml): the single-arm env preset
+- [rwrl: station command line](cli)
 - [robot_infra: device layer, setup wizard, doctor, daemon](robot-infra)
 - [Real-world experiments](real-world-experiments): durable uploads, recovery, outcomes,
   partial takeover, trajectory archives, tasks and observations

@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/README.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/README.md` at bc5a7d2; edit the file in the repository, not this page.
 
 <a id="documentation-index"></a>
 
@@ -46,6 +46,7 @@
 - [GELLO 主臂：硬件、标定与机器人 YAML](zh-gello)。
 - [示范录制：recorder 参数与 pkl 格式](zh-recording-demos)。
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：单臂环境预设。
+- [rwrl：工作站命令行](zh-cli)
 - [robot_infra：设备层、配置向导、doctor 与守护进程](zh-robot-infra)。
 - [真机实验](zh-real-world-experiments)：持久上传、恢复、结果、局部接管、轨迹归档、任务与观测。
 - [机械臂控制配置](zh-control-profiles)：工作站增益、后端能力与生效设置。

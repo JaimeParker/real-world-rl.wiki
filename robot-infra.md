@@ -1,4 +1,4 @@
-> Generated from `robot_infra/README.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `robot_infra/README.md` at bc5a7d2; edit the file in the repository, not this page.
 
 # rlgarden-robot-infra
 
@@ -472,6 +472,10 @@ library_version, command}]}`. Robots that report different server versions are n
 automatically (one Python environment holds one franky wheel); the doctor prints one command per
 robot instead. `--no-deps` assumes franky's dependencies (`numpy`, `websockets`) are already
 installed, which installing the `franky` extra first takes care of.
+
+With `real-world-rl` installed in the station venv, `rwrl doctor` forwards to
+this same doctor; run it on the NUC, from the repository root, with that venv
+active (see [rwrl](cli#commands)).
 
 ### 4. Serve the robot
 

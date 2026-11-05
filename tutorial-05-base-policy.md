@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/05-base-policy.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/05-base-policy.md` at bc5a7d2; edit the file in the repository, not this page.
 
 # 5. Base policy: BC or ACT
 

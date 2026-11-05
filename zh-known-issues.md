@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/known-issues.md` at 8674326; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/known-issues.md` at bc5a7d2; edit the file in the repository, not this page.
 
 <!-- English source: docs/known-issues.md -->
 
