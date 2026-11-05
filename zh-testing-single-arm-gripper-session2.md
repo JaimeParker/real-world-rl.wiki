@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/testing/single-arm-gripper-session2.md` at 330234d; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/testing/single-arm-gripper-session2.md` at c8a9aa9; edit the file in the repository, not this page.
 
 <!-- English source: docs/testing/single-arm-gripper-session2.md -->
 

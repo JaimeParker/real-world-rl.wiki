@@ -1,4 +1,4 @@
-> Generated from `README.md` at 330234d; edit the file in the repository, not this page.
+> Generated from `README.md` at c8a9aa9; edit the file in the repository, not this page.
 
 # real-world-rl
 
@@ -35,6 +35,10 @@ The training, recording and deploy scripts in `examples/` are thin wrappers over
 `real-world-rl-train` / `python -m real_world_rl.training`, `real-world-rl-record` /
 `python -m real_world_rl.demos`, `real-world-rl-deploy` / `python -m real_world_rl.deploy`,
 plus `real-world-rl-collect-reward` / `python -m real_world_rl.reward.collect_data` for reward-classifier data.
+
+SpaceMouse defaults to `--spacemouse-mode tracker`; opt into `--spacemouse-mode serl`
+for raw motion takeover, release returning control to the policy, and held-button gripper control, with
+configured xyz/RPY safety boxes ([mode guide](teleop#spacemouse)).
 
 | Method | What it is | Guide |
 |---|---|---|
@@ -121,7 +125,10 @@ machine, from the repository root (no venv required), then retry the installer.
 
 On the robot PC only the device layer is needed (see [`robot_infra/README.md`](robot-infra)):
 `pip install -e robot_infra` (plus the extras for your hardware, e.g. `'robot_infra[franky,grpc]'`).
-`pyspacemouse` (`--teleop-device spacemouse`) is imported lazily and installed only where the device is used.
+For SpaceMouse, on the NUC/device host, repository root, project environment active,
+run `pip install -e '.[spacemouse]'` to add `hidapi==0.14.0.post4` (import `hid`) for
+the in-tree reader; follow the [udev steps](teleop#spacemouse-installation-and-linux-permissions).
+This path is not yet verified on hardware.
 
 ## Tests
 
@@ -237,7 +244,7 @@ The HIL methods (`hil_serl`, `residual_hil_serl`, `silri`) take human interventi
 the raw-twist SpaceMouse of the sim examples, not for real robots). Only the actor and
 eval processes open the device; the learner builds its env with the teleop wrapper disabled, so no
 HID or ZMQ device is opened on the GPU box. `--teleop-device spacemouse` is a SpaceMouse on the
-actor's machine, driven through the device layer's `SpaceMouseTeleop` (needs `pyspacemouse>=2,<3`).
+actor's machine, driven through the device layer's `SpaceMouseTeleop` (needs `hidapi==0.14.0.post4`, import `hid`).
 The `TeleopSource` contract, the `info` keys the wrapper writes (`intervene_action`, `policy_action`,
 `intervened`, `intervention_onset`, `human_episode_end`, `teleop_events`), the demo and recording
 scripts, and how to add a device are in [`docs/teleop.md`](teleop).

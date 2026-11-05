@@ -1,4 +1,4 @@
-> Generated from `docs/testing/bimanual-gello-session.md` at 330234d; edit the file in the repository, not this page.
+> Generated from `docs/testing/bimanual-gello-session.md` at c8a9aa9; edit the file in the repository, not this page.
 
 Reference only: the first hardware session followed the long form of this page; keep for the next bimanual session, not maintained with the tutorials.
 

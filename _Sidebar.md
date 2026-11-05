@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at 330234d; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at c8a9aa9; edit the file in the repository, not this page.
 
 ## English
 
