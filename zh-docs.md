@@ -1,4 +1,4 @@
-> Generated from `docs/README.zh-CN.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/README.zh-CN.md` at 330234d; edit the file in the repository, not this page.
 
 # real-world-rl 中文文档入口
 

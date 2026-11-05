@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at 330234d; edit the file in the repository, not this page.
 
 ## English
 
@@ -49,6 +49,7 @@
 - [rlgarden-robot-infra](zh-robot-infra)
 - [HIL-RL（SiLRI）](zh-silri)
 - [遥操作](zh-teleop)
+- [硬件测试清单](zh-testing-README)
 - [双臂 Franka / GELLO 测试](zh-testing-bimanual-gello-session)
 - [第二次单臂＋夹爪现场测试：GELLO / SpaceMouse](zh-testing-single-arm-gripper-session2)
 - [0. 总览与安全](zh-tutorial-00-overview)

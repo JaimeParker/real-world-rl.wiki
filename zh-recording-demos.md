@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/recording-demos.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/recording-demos.md` at 330234d; edit the file in the repository, not this page.
 
 <!-- English source: docs/recording-demos.md -->
 

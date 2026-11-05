@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/bimanual.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/bimanual.md` at 330234d; edit the file in the repository, not this page.
 
 <a id="two-arms-as-one-env-real_robot_bimanual"></a>
 

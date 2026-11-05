@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/08-deploy.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/08-deploy.md` at 330234d; edit the file in the repository, not this page.
 
 # 8. Deploy
 

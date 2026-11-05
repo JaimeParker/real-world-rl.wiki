@@ -1,4 +1,4 @@
-> Generated from `robot_infra/docs/control-profiles.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `robot_infra/docs/control-profiles.md` at 330234d; edit the file in the repository, not this page.
 
 # Arm control profiles
 

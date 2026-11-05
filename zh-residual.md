@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/residual.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/residual.md` at 330234d; edit the file in the repository, not this page.
 
 <a id="residual-rl-with-human-intervention-residual_hil_serl"></a>
 

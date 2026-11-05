@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/silri.md` at bc5a7d2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/silri.md` at 330234d; edit the file in the repository, not this page.
 
 <a id="hil-rl-silri"></a>
 
