@@ -1,4 +1,4 @@
-> Generated from `docs/testing/single-arm-gripper-session2.md` at c8a9aa9; edit the file in the repository, not this page.
+> Generated from `docs/testing/single-arm-gripper-session2.md` at 85ab529; edit the file in the repository, not this page.
 
 # Second single-arm and gripper hardware session: GELLO / SpaceMouse
 

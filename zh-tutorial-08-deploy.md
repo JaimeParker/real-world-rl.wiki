@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/08-deploy.md` at c8a9aa9; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/08-deploy.md` at 85ab529; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/08-deploy.md -->
 
