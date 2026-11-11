@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/spacemouse-commissioning.md` at 7ec2057; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/spacemouse-commissioning.md` at 0a15ef8; edit the file in the repository, not this page.
 
 <!-- English source: docs/spacemouse-commissioning.md -->
 
