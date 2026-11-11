@@ -1,4 +1,4 @@
-> Generated from `docs/residual.md` at 0a15ef8; edit the file in the repository, not this page.
+> Generated from `docs/residual.md` at 14923cd; edit the file in the repository, not this page.
 
 # Residual RL with human intervention (`residual_hil_serl`)
 
@@ -138,7 +138,7 @@ is in [tutorial 08](tutorial-08-deploy). The minimal shape, for a GELLO served b
 on a `joint_delta` env (every role, the learner included, takes `--base-provider`):
 
 ```bash
-python examples/train_real_world.py residual_hil_serl --role actor --config hil.yaml \
+rwrl train residual_hil_serl --role actor --config hil.yaml \
     --teleop-device leader_arm --robot-teleop-action-mode joint_delta --teleop-event-device keyboard \
     --reward-from-teleop-events --base-provider 'checkpoint:runs/bc/checkpoints/final.pt?algo=real_world_bc'
 ```

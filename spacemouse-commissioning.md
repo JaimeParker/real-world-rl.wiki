@@ -1,4 +1,4 @@
-> Generated from `docs/spacemouse-commissioning.md` at 0a15ef8; edit the file in the repository, not this page.
+> Generated from `docs/spacemouse-commissioning.md` at 14923cd; edit the file in the repository, not this page.
 
 # SpaceMouse commissioning: profiles, task-frame workspace, sessions
 

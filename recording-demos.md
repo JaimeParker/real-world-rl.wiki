@@ -1,4 +1,4 @@
-> Generated from `docs/recording-demos.md` at 0a15ef8; edit the file in the repository, not this page.
+> Generated from `docs/recording-demos.md` at 14923cd; edit the file in the repository, not this page.
 
 # Recording demos on the real robot
 
@@ -37,7 +37,7 @@ GELLO served by the robot daemon, `joint_delta` follower (the tutorial's setting
 keyboard for the buttons:
 
 ```bash
-python examples/record_real_demos.py --config hil.yaml \
+rwrl record --config hil.yaml \
     --teleop-device leader_arm --robot-teleop-action-mode joint_delta \
     --teleop-event-device keyboard --teleop-onset arm \
     --output-path demos/task_20.pkl --num-successes 20
@@ -91,7 +91,7 @@ recorded when either operator intervenes; the other arm is then held still. The 
 Then train with the demos:
 
 ```bash
-python examples/train_real_world.py hil_serl --role learner --config hil.yaml \
+rwrl train hil_serl --role learner --config hil.yaml \
     --demo-dataset-paths demos/task_20.pkl ...
 ```
 
