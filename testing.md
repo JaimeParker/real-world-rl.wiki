@@ -1,4 +1,4 @@
-> Generated from `docs/testing/README.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/testing/README.md` at 7ec2057; edit the file in the repository, not this page.
 
 # Hardware session checklists
 
@@ -28,5 +28,7 @@ These pages define checks and do not claim that hardware has passed them.
 
 - [Second single-arm and gripper session](testing-single-arm-gripper-session2):
   GELLO / SpaceMouse checks and evidence collection.
+- [SpaceMouse tabletop control and normal-stop acceptance](testing-spacemouse-control-session):
+  signed direction calibration, both control modes, trajectory holding and stop evidence.
 - [Bimanual Franka / GELLO session](testing-bimanual-gello-session) — **reference only**;
   retained for the next bimanual session and not maintained with the tutorials.

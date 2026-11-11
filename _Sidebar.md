@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at 7ec2057; edit the file in the repository, not this page.
 
 ## English
 
@@ -25,10 +25,12 @@
 - [Hardware session checklists](testing)
 - [Bimanual Franka / GELLO session](testing-bimanual-gello-session)
 - [Second single-arm and gripper hardware session: GELLO / SpaceMouse](testing-single-arm-gripper-session2)
+- [SpaceMouse tabletop control and normal-stop acceptance](testing-spacemouse-control-session)
 - [rlgarden-robot-infra](robot-infra)
 - [Arm control profiles](control-profiles)
 - [Two arms as one env (`real_robot_bimanual`)](bimanual)
 - [rwrl: station command line](cli)
+- [SpaceMouse commissioning: profiles, task-frame workspace, sessions](spacemouse-commissioning)
 
 ## 中文 / Chinese
 
@@ -48,10 +50,12 @@
 - [带人工介入的残差 RL（`residual_hil_serl`）](zh-residual)
 - [rlgarden-robot-infra](zh-robot-infra)
 - [HIL-RL（SiLRI）](zh-silri)
+- [SpaceMouse 调试：标定档案、任务坐标系工作区与会话](zh-spacemouse-commissioning)
 - [遥操作](zh-teleop)
 - [硬件测试清单](zh-testing-README)
 - [双臂 Franka / GELLO 测试](zh-testing-bimanual-gello-session)
 - [第二次单臂＋夹爪现场测试：GELLO / SpaceMouse](zh-testing-single-arm-gripper-session2)
+- [SpaceMouse 桌面控制与正常停止验收](zh-testing-spacemouse-control-session)
 - [0. 总览与安全](zh-tutorial-00-overview)
 - [1. 从上电到 doctor 握手](zh-tutorial-01-install)
 - [2. 配置工作站](zh-tutorial-02-station)

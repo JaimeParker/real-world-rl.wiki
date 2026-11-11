@@ -1,4 +1,4 @@
-> Generated from `docs/gello.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/gello.md` at 7ec2057; edit the file in the repository, not this page.
 
 # GELLO leader arm: hardware to HIL training
 

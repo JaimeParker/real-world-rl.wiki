@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/README.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/README.md` at 7ec2057; edit the file in the repository, not this page.
 
 <a id="documentation-index"></a>
 
@@ -47,6 +47,7 @@
 - [示范录制：recorder 参数与 pkl 格式](zh-recording-demos)。
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：单臂环境预设。
 - [rwrl：工作站命令行](zh-cli)
+- [SpaceMouse 调试：标定档案、任务坐标系工作区与会话](zh-spacemouse-commissioning)
 - [robot_infra：设备层、配置向导、doctor 与守护进程](zh-robot-infra)。
 - [真机实验](zh-real-world-experiments)：持久上传、恢复、结果、局部接管、轨迹归档、任务与观测。
 - [机械臂控制配置](zh-control-profiles)：工作站增益、后端能力与生效设置。

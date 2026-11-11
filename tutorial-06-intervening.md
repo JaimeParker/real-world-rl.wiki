@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/06-intervening.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/06-intervening.md` at 7ec2057; edit the file in the repository, not this page.
 
 # 6. Intervening: the operator page
 
@@ -75,6 +75,14 @@ physical stop accessible during a run. See [rwrl](cli#connection-ownership).
    Keyboard `t` and `h` do not change this device's takeover state.
 5. Use keyboard **`s`/`f`/`r`/Esc/`q`** for outcomes and quit. In the recorder label
    success while button-0 takeover remains active.
+
+With the opt-in `episode_end_behavior: hold` workflow, a trajectory label freezes
+the last accepted target and ignores puck motion. Press n to request a new
+trajectory, then release all axes/buttons until neutral (default max absolute
+axis 0.05 for 0.2 seconds). This gate applies between trajectories, not at each
+takeover. At the episode quota, n is disabled and q still exits. Within a
+trajectory, repeated human/policy handovers continue normally. SERL keeps its
+motion-based takeover threshold; the neutral threshold does not replace it.
 
 During [evaluation](tutorial-07-hil-training#evaluate), leave action control with the
 policy to measure autonomous success. An assisted success counts in

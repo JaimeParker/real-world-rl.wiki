@@ -1,4 +1,4 @@
-> Generated from `docs/recording-demos.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/recording-demos.md` at 7ec2057; edit the file in the repository, not this page.
 
 # Recording demos on the real robot
 
@@ -14,6 +14,22 @@ so it takes the same env, teleop and observation flags, and the same `--config` 
 observations and actions must match its env (the pkl's contract sidecar is checked on load).
 [Tutorial 04](tutorial-04-record-demos) walks through the first recording session, and
 [tutorial 06](tutorial-06-intervening) is the operator's page (keys, onset, what is recorded).
+
+For SpaceMouse on a commissioned `real_robot` station, the supervised
+[`rwrl teleop run` workflow](spacemouse-commissioning#supervised-recording-sessions) adds explicit
+episode-end holding. A label seals the trajectory; puck motion then has no
+effect until `n` requests a new episode and the puck is stably neutral. `q`
+releases control, including after the episode budget is reached. Repeated
+takeover/hand-back inside a trajectory remains supported and does not invoke
+this neutral gate. After the gate, recording and actor loops acquire a fresh observation;
+the first archived frame and policy input are from after neutral confirmation, with image
+stack histories refilled from that fresh frame. The Python recorder's default remains `episode_end_behavior:
+auto`; select `hold` explicitly when using it directly.
+
+Use the [SpaceMouse acceptance checklist](testing-spacemouse-control-session)
+and its record template for direction, workspace, holding and normal-stop
+verification in both modes. Successful demonstrations alone do not establish
+hardware acceptance or normal-stop stability.
 
 ## Commands
 

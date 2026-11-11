@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/07-hil-training.md` at d3cf6c1; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/07-hil-training.md` at 7ec2057; edit the file in the repository, not this page.
 
 # 7. HIL training
 
@@ -14,6 +14,16 @@ protocol. Run one at a time, each with its own `--exp-name`:
 The actor is the single hardware process on the **NUC**, connecting directly to
 franky. Run the learner on the GPU machine (or on the same NUC), and start it
 first. Read [06 Intervening](tutorial-06-intervening) before starting hardware.
+
+When using a calibrated SpaceMouse station, provide matching effective
+task-frame/workspace and profile settings to recording, actor and learner.
+Profile file paths may differ between machines, but their numeric transforms
+must agree; changing only a profile name does not change the numerical contract.
+The learner resolves these settings without opening HID. Select
+`episode_end_behavior: hold` explicitly for manually advanced actor episodes;
+it does not insert neutral gates between interventions. See the
+[SpaceMouse CLI guide](spacemouse-commissioning#spacemouse-profiles-and-task-frame-workspace)
+and [physical acceptance checks](testing-spacemouse-control-session).
 
 All commands run from the **repository root**, with the machine's
 **project environment active**. Set the following variables in **both the learner and NUC
