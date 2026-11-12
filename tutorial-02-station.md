@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/02-station.md` at 6511dc8; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/02-station.md` at e777a8e; edit the file in the repository, not this page.
 
 # 2. Configure the station
 

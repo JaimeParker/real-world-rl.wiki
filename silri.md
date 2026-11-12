@@ -1,4 +1,4 @@
-> Generated from `docs/silri.md` at 6511dc8; edit the file in the repository, not this page.
+> Generated from `docs/silri.md` at e777a8e; edit the file in the repository, not this page.
 
 # HIL-RL (SiLRI)
 
