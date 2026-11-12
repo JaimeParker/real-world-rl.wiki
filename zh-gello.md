@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/gello.md` at e777a8e; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/gello.md` at a8d48be; edit the file in the repository, not this page.
 
 <!-- English source: docs/gello.md -->
 
