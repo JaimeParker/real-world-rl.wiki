@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/03-daemon.md` at 14923cd; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/03-daemon.md` at 6511dc8; edit the file in the repository, not this page.
 
 # 3. Process layout and optional daemon
 
@@ -48,7 +48,9 @@ can start both from the station file.
 
 *If not:* follow the named preflight hint in [01](tutorial-01-install). Do not run doctor
 against the same devices while a recorder, actor or daemon owns them: the device
-claim and handshake will conflict.
+claim and handshake will conflict. Doctor lists such a process as `BLOCKED`; only
+commands holding a hardware connection count, so offline `rwrl` commands such as
+`workspace show`, `teleop inspect-stop` or `archive inspect` do not block it.
 
 To check the connection after starting the daemon, open another terminal on
 this **NUC**, at the **repository root**, with the **project environment active**:

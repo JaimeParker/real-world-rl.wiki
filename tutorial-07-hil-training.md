@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/07-hil-training.md` at 14923cd; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/07-hil-training.md` at 6511dc8; edit the file in the repository, not this page.
 
 # 7. HIL training
 

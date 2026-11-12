@@ -1,10 +1,12 @@
-> Generated from `docs/known-issues.md` at 14923cd; edit the file in the repository, not this page.
+> Generated from `docs/known-issues.md` at 6511dc8; edit the file in the repository, not this page.
 
 # Known issues and deferred work
 
-What a first real run on one Franka arm with a gripper (GELLO through the robot daemon,
-`--teleop-device leader_arm`, keys from `--teleop-event-device keyboard`) can run into, where it is
-in the code, and what to do about it today. Every `path:line` was checked against the code when the
+What a first real run on one Franka arm with a gripper can run into, where it is in the code, and
+what to do about it today. The tutorial's default route runs the hardware process directly on the NUC
+with GELLO as `--teleop-device leader_cartesian` and keys from `--teleop-event-device stdin`. The
+robot-daemon route (`--teleop-device leader_arm`, keys from `--teleop-event-device keyboard`) is also
+supported; entries name the teleop device they affect. Every `path:line` was checked against the code when the
 entry was written; line numbers drift, so search for the named function if one no longer matches.
 Numbers marked "static analysis, not measured" come from reading the code, not from a run.
 
@@ -36,7 +38,9 @@ Status: open for the startup hold/warm-up behavior (S8).
   `real_world_rl/teleop/part.py`); the onset policies act on the joints only
   (`LeaderArmPartSource._poll` in `real_world_rl/teleop/leader_arm.py`).
 - **Workaround today**: before taking over, set the trigger to the gripper's current state
-  (squeezed if it holds the object).
+  (squeezed if it holds the object). To learn which trigger positions read as open and closed,
+  run `rwrl teleop read` before the session (no robot motion; not while a recorder or actor holds
+  the leader): it prints the trigger live as `gripper=`.
 - **Planned fix**: the take-over latch `leader_cartesian` has (see [Closed](#s3-leader_cartesian-taking-over-can-open-the-gripper)).
 - **Status**: open for the joint-space leader sources.
 

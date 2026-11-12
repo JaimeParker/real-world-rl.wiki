@@ -1,4 +1,4 @@
-> Generated from `docs/bimanual.md` at 14923cd; edit the file in the repository, not this page.
+> Generated from `docs/bimanual.md` at 6511dc8; edit the file in the repository, not this page.
 
 # Two arms as one env (`real_robot_bimanual`)
 

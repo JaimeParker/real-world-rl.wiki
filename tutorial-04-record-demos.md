@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/04-record-demos.md` at 14923cd; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/04-record-demos.md` at 6511dc8; edit the file in the repository, not this page.
 
 # 4. Record demos
 
@@ -31,6 +31,15 @@ source at a physical-follower station: it connects the whole leader robot YAML,
 which would open a second connection to the follower. Calibration and alternative local
 leader configurations are in [gello.md](gello).
 
+Write both files by hand. The calibration values can come from the command below: it reads the
+leader port and servo ids from `gello_station.yaml`'s `teleop.options` (or `--port` and
+`--joint-ids`), takes the wrap centres from the follower station's `joint_limits`, opens only the
+GELLO, and writes the calibrated options into `gello_station.yaml` after a reviewed diff (`--use`):
+
+```bash
+rwrl --station gello_station.yaml teleop calibrate --backend gello --joint-limits-yaml local/station.yaml --use
+```
+
 Before recording, on this NUC, repository root, project environment active, finish
 any process directly holding the arm. Run `rwrl status`, manually guide the arm
 to the desired home, then leave guiding mode. Save and verify home in the same
@@ -44,8 +53,10 @@ rwrl --preset examples/presets/gello_cartesian.yaml --yes home go
 
 This is the same home that `env.reset()` resolves. The verification moves the
 arm and applies `task.reset.gripper`, while skipping other reset phases.
-`home set` rewrites this preset with PyYAML: comments are lost and the previous
-file is saved as `examples/presets/gello_cartesian.yaml.bak`. See
+`home set` changes only the `home_joints` value in this preset; comments, quotes
+and key order are preserved. The previous file is saved beside it as
+`examples/presets/gello_cartesian.yaml.<id>.bak` (mode 0600, a new `<id>` per
+save). See
 [rwrl home](cli#home-resolve-save-and-move).
 
 ## Record with GELLO
