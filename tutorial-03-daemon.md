@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/03-daemon.md` at c3b9183; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/03-daemon.md` at 6e58fe4; edit the file in the repository, not this page.
 
 # 3. Process layout and optional daemon
 

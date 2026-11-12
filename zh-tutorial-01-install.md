@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/01-install.md` at c3b9183; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/01-install.md` at 6e58fe4; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/01-install.md -->
 

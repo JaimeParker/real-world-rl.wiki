@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/getting-started-hardware.md` at c3b9183; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/getting-started-hardware.md` at 6e58fe4; edit the file in the repository, not this page.
 
 <!-- English source: docs/getting-started-hardware.md -->
 
