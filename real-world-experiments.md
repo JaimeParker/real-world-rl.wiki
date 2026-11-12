@@ -1,4 +1,4 @@
-> Generated from `docs/real-world-experiments.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/real-world-experiments.md` at c3b9183; edit the file in the repository, not this page.
 
 # Running and recovering real-world experiments
 
@@ -91,7 +91,7 @@ the physical stop button or the robot's own protections.
 
 | Layer | Where it runs | Detects | Action |
 |---|---|---|---|
-| Daemon watchdog, `robot-infra daemon --watchdog-s 0.5` | the daemon process on the robot PC (daemon route only) | no action for `watchdog_s` while servoing | `arm.stop()`, arm to `IDLE` |
+| Daemon watchdog, `rwrl daemon --watchdog-s 0.5` | the daemon process on the robot PC (daemon route only) | no action for `watchdog_s` while servoing | `arm.stop()`, arm to `IDLE` |
 | Step watchdog, env config `watchdog_s` (default off) | a thread inside the robot process | no `env.step()` for `watchdog_s` after a reset | `arm.stop()` once; the next step raises `StepWatchdogTripped` |
 | Supervisor, `rwrl supervise` | a separate parent process | no heartbeat for `--heartbeat-timeout-s` | SIGINT, then SIGTERM, then SIGKILL to the robot process group |
 
@@ -136,7 +136,7 @@ the reason is printed on stderr. When the child exits, anything left in its proc
 killed. If the supervisor dies, the kernel sends the child SIGINT, and the child's next
 heartbeat raises `SupervisorLost`. Linux only.
 
-The recorder and the actor heartbeat through `robot_infra.supervise.Heartbeat`: one beat per
+The recorder and the actor heartbeat through `real_world_rl.supervise.Heartbeat`: one beat per
 step and after every reset, and a long-operation message before every reset. Without the
 supervisor the calls do nothing. Choose `--startup-s` longer than everything before the first
 reset, for the actor including `--sync-startup-timeout`.
@@ -338,8 +338,8 @@ when gripper heads are separate.
 Run the complete local-fake task/reset path without algorithm training:
 
 ```bash
-PYTHONPATH=.:rl-garden:robot_infra python examples/task_smoke.py --config examples/presets/pick_and_place_fake.yaml
-PYTHONPATH=.:rl-garden:robot_infra python examples/task_smoke.py --config examples/presets/parallel_pick_and_place_fake.yaml
+PYTHONPATH=.:rl-garden python examples/task_smoke.py --config examples/presets/pick_and_place_fake.yaml
+PYTHONPATH=.:rl-garden python examples/task_smoke.py --config examples/presets/parallel_pick_and_place_fake.yaml
 ```
 
 These presets show versioned tasks, reset waypoints/jitter, control settings, termination

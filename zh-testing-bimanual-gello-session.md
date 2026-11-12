@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/testing/bimanual-gello-session.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/testing/bimanual-gello-session.md` at c3b9183; edit the file in the repository, not this page.
 
 <!-- English source: docs/testing/bimanual-gello-session.md -->
 

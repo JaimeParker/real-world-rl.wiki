@@ -1,4 +1,4 @@
-> Generated from `docs/spacemouse-commissioning.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/spacemouse-commissioning.md` at c3b9183; edit the file in the repository, not this page.
 
 # SpaceMouse commissioning: profiles, task-frame workspace, sessions
 
@@ -26,12 +26,12 @@ descriptor declares a multi-axis controller, so a keyboard or mouse receiver is 
 1. `teleop.options.device_table` of the station robot. A relative path is relative to the
    directory of the station file.
 2. `spacemouse-devices.yaml` next to the station file: `local/spacemouse-devices.yaml` for
-   `local/station.yaml`, `~/.config/robot_infra/spacemouse-devices.yaml` for the user-scope
+   `local/station.yaml`, `~/.config/rwrl/spacemouse-devices.yaml` (the pre-0.1.0 `~/.config/robot_infra/` is still read, last) for the user-scope
    station.
 3. Without a station (setup probes, a device built from options that name no table, and the
    host-level USB checks and udev rules of `rwrl doctor` when no station is found): the first
    existing of
-   `./local/spacemouse-devices.yaml` and `$XDG_CONFIG_HOME/robot_infra/spacemouse-devices.yaml`.
+   `./local/spacemouse-devices.yaml` and `$XDG_CONFIG_HOME/rwrl/spacemouse-devices.yaml` (then the pre-0.1.0 `$XDG_CONFIG_HOME/robot_infra/`).
 
 With none of these, only the built-in table applies. A local entry with the `hid_id` of a
 built-in entry replaces it; any other local entry is added.
@@ -145,11 +145,10 @@ the bounds. Points files saved in the old frame must be recaptured.
 base frame.
 
 `teleop_profiles` is a real_world_rl station section, not a `RobotConfig`
-field. Device-layer station loaders discover its validator through the installed
-real_world_rl package's `robot_infra.station_sections` entry point. If that package
-is not installed, loading fails with an unknown-key error and an installation hint.
-Explicit `sections={}` always requests strict device parsing. Both `rwrl` and
-Python callers use `real_world_rl.station.load_station` (or `load_station_with_env`)
+field. The device-layer loaders in `real_world_rl.discovery.autoconfig` parse strictly
+unless given sections: an unknown `teleop_profiles` key there fails with an error naming
+`real_world_rl.station.load_station`. Every `rwrl` command (the daemon, setup, discover
+and doctor included) and Python callers use `real_world_rl.station.load_station` (or `load_station_with_env`)
 to register its validator. Existing station YAML needs no migration; `rwrl teleop calibrate
 --use` continues to write this section in the robot mapping.
 
@@ -208,7 +207,7 @@ or the freshness of every axis in a split HID report.
 
 Input acquisitions and supervised CLI sessions save private `provenance.json`
 before opening input or launching control. It records Python source file hashes
-for `real_world_rl`, `robot_infra` and `rl_garden`, installed distribution names
+for `real_world_rl` and `rl_garden`, installed distribution names
 and versions, and a canonical configuration digest. Session records additionally
 hash station, preset, profile and resolved-config files. Paths do not affect a
 package's source digest; content edits and file renames do. This is pre-run
@@ -273,7 +272,7 @@ volume is safe. Review the candidate before repeating `workspace set` with
 
 ### Supervised recording sessions
 
-`rwrl teleop run` uses the existing demo recorder under `robot_infra.supervise`.
+`rwrl teleop run` uses the existing demo recorder under `rwrl supervise`.
 Supply a station with a selected SpaceMouse profile and a task preset containing
 home and workspace settings. The reset can move the arm and operate the gripper;
 the command previews the session and uses the normal motion confirmation.

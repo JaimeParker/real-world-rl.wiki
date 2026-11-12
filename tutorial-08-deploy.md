@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/08-deploy.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/08-deploy.md` at c3b9183; edit the file in the repository, not this page.
 
 # 8. Deploy
 
@@ -15,7 +15,7 @@ Stop the training daemon first; a second daemon on the same robot gets `DeviceBu
 the same `--jpeg-quality` as training (the tutorial used none):
 
 ```bash
-robot-infra daemon --station local/station.deploy.yaml --watchdog-s 5
+rwrl daemon --station local/station.deploy.yaml --watchdog-s 5
 ```
 
 ## Run a checkpoint

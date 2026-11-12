@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at a8d48be; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at c3b9183; edit the file in the repository, not this page.
 
 ## English
 
@@ -26,7 +26,7 @@
 - [Bimanual Franka / GELLO session](testing-bimanual-gello-session)
 - [Second single-arm and gripper hardware session: GELLO / SpaceMouse](testing-single-arm-gripper-session2)
 - [SpaceMouse tabletop control and normal-stop acceptance](testing-spacemouse-control-session)
-- [rlgarden-robot-infra](robot-infra)
+- [The device layer](robot-infra)
 - [Arm control profiles](control-profiles)
 - [Two arms as one env (`real_robot_bimanual`)](bimanual)
 - [rwrl: station command line](cli)

@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/real-world-experiments.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/real-world-experiments.md` at c3b9183; edit the file in the repository, not this page.
 
 <!-- English source: docs/real-world-experiments.md -->
 

@@ -1,4 +1,4 @@
-> Generated from `docs/testing/spacemouse-control-session.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/testing/spacemouse-control-session.md` at c3b9183; edit the file in the repository, not this page.
 
 # SpaceMouse tabletop control and normal-stop acceptance
 
@@ -103,7 +103,7 @@ points can propose bounds, but do not prove the whole enclosed volume is safe.
 ## C: Supervised direction checks
 
 C1 translation, C2 rotation, C3 all axes use low diagnostic gain. Each command
-launches the recorder under `robot_infra.supervise`; do not wrap it in a second
+launches the recorder under `rwrl supervise`; do not wrap it in a second
 supervisor. Reset can home the arm. At the nominal step budget it holds until q;
 `--duration-s` is not a wall-clock termination deadline.
 

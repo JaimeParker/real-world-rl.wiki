@@ -1,10 +1,12 @@
-> Generated from `docs/zh-CN/cli.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/cli.md` at c3b9183; edit the file in the repository, not this page.
 
 <!-- English source: docs/cli.md -->
 
 <a id="rwrl-station-command-line"></a>
 
 # rwrl：工作站命令行
+
+> 命令已改为 rwrl（`robot-infra <命令>` 与 `python -m robot_infra.*` 均已移除，请用 `rwrl <命令>`），正文待同步。
 
 `rwrl` 统一训练、录制、部署和工作站操作。硬件原语可用于：检查工作站、保存 home 姿态、回 home、操作夹爪、停止机械臂或恢复错误。人和 agent 使用同一套命令；`--json`、`--yes` 和退出码使内置原语适合非交互调用。
 
@@ -205,7 +207,7 @@ home_joints: [0.1, 0.0, 0.0, -1.5, 0.0, 1.5, 0.7]
 在该终端中先选择此文件，再运行 mock 命令：
 
 ```bash
-export ROBOT_INFRA_CONFIG=local/mock-station.yaml
+export RWRL_STATION=local/mock-station.yaml
 ```
 
 后续全部 mock 示例均在同一终端运行。此配置没有相机、teleop 或 daemon 声明，其 home 显示如下：

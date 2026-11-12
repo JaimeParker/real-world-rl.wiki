@@ -1,4 +1,4 @@
-> Generated from `docs/README.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/README.md` at c3b9183; edit the file in the repository, not this page.
 
 # Documentation Index
 
@@ -40,7 +40,7 @@ Flags, file formats and hardware details.
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml): the single-arm env preset
 - [rwrl: station command line](cli)
 - [SpaceMouse commissioning: profiles, task-frame workspace, sessions](spacemouse-commissioning)
-- [robot_infra: device layer, setup wizard, doctor, daemon](robot-infra)
+- [Device layer: setup wizard, doctor, daemon](robot-infra)
 - [Real-world experiments](real-world-experiments): durable uploads, recovery, outcomes,
   partial takeover, trajectory archives, tasks and observations
 - [Arm control profiles](control-profiles): station gains, backend

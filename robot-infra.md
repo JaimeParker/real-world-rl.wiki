@@ -1,18 +1,18 @@
-> Generated from `robot_infra/README.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/devices/README.md` at c3b9183; edit the file in the repository, not this page.
 
-# rlgarden-robot-infra
+# The device layer
 
-`robot_infra` is the real-robot layer of [rl-garden](https://github.com/JaimeParker/rl-garden).
-It now lives inside the [real-world-rl](https://github.com/JaimeParker/real-world-rl)
-repository, as its `robot_infra/` directory (a separate distribution; it was the standalone
-`rlgarden-robot-infra` repository, whose history is kept). Its CLI and device layer do not
-import torch at runtime; only `controller/` needs torch, which the distribution still declares
-as a dependency. To install it alone on
-the robot PC, clone that repository and run `pip install -e robot_infra` (or
-`pip install -e 'robot_infra[franky,grpc]'` with the extras for your hardware, see
-[Install](#install)) from its root; nothing outside `robot_infra/` is needed. The
-GPU machine installs rl-garden (the `rl-garden/` submodule of that repository) and both
-distributions with `pip install -e rl-garden -e robot_infra -e .`.
+The device layer is the real-robot layer of [rl-garden](https://github.com/JaimeParker/rl-garden).
+It lives in the `real_world_rl` package of the [real-world-rl](https://github.com/JaimeParker/real-world-rl)
+distribution: `real_world_rl/devices/`, `server/`, `discovery/`, `setup/`, `supervise/` and
+`doctor/` (it was the `robot_infra` package, before that the standalone `rlgarden-robot-infra`
+repository, whose history is kept). The device layer, its commands
+and the daemon do not import torch; only the legacy `real_world_rl/legacy/controller/` needs torch. A robot PC that
+only serves the daemon installs the core with its hardware extras, without the `rl-garden/`
+submodule or torch: from the repository root, `bash scripts/install.sh --daemon-only`, or
+`pip install -e '.[franky,grpc]'` in an environment of your own (see [Install](#install)).
+The GPU machine installs rl-garden (the `rl-garden/` submodule) and this project with
+`pip install -e ./rl-garden -e '.[learning]'`.
 It provides:
 
 - a **device layer**: typed `Arm` / `Gripper` / `Camera` / `Teleop` contracts with backends for
@@ -25,35 +25,28 @@ It provides:
 
 The gym environment for real-world RL lives in
 [real-world-rl](https://github.com/JaimeParker/real-world-rl), which imports
-this package. `robot_infra` itself does not depend on `rl_garden`.
+this package. The device layer itself does not depend on `rl_garden`.
 
-## robot-infra CLI
+## Device commands in rwrl
 
-The device distribution installs `robot-infra`, whose native commands are
-`setup`, `daemon`, `supervise`, `discover`, `doctor` and `gello-calibrate`.
-The command protocol and parser do not import torch or `real_world_rl`.
-Station input is `--station PATH`. Daemon, discover and doctor retain
-`--config PATH`, and setup retains `--from PATH`, as temporary aliases marked
-"(alias, will be removed)" in help. Setup uses that file as defaults, not as
+The device layer's native commands, `setup`, `daemon`, `supervise` and `discover`, are
+`rwrl` subcommands; there is no separate binary and no `python -m` entry point. `rwrl doctor` runs the device checks of this layer
+for every station robot, together with its host and project checks
+([cli.md](cli#robot-host-diagnosis-and-repair)); the device doctor itself is a
+library (`real_world_rl.doctor`). The command protocol and parser do not import torch.
+Station input is `--station PATH`. Setup uses that file as defaults, not as
 its output path; station lookup defaults are unchanged. Errors use stderr,
-and exit-code constants live in `robot_infra.cli.errors`. The device binary
-registers `--station`, `--robot`, `--mock`, `--json` and `--yes` globals;
-`--preset` and `--direct` belong to `rwrl`.
-The existing Python module entry points
-remain supported and call the same run functions. The full project exposes
-these same command objects through `rwrl`, except that `rwrl doctor` runs the
-host/project doctor while `robot-infra doctor` runs the device doctor.
+and exit-code constants live in `real_world_rl.cli.errors`.
 
-On the robot PC, from the repository root with the environment containing
-`rlgarden-robot-infra` active:
+On the robot PC, from the repository root with the project environment active:
 
 ```bash
-robot-infra --help
-robot-infra daemon --help
-robot-infra doctor --station local/station.yaml --json
+rwrl --help
+rwrl daemon --help
+rwrl doctor --station local/station.yaml --json
 ```
 
-Both doctors accept `--yes` to skip confirmation while still running preflight,
+`rwrl doctor` accepts `--yes` to skip confirmation while still running preflight,
 even without a repair flag. Repair confirmation accepts only `y` (ignoring
 case and surrounding whitespace). The shared exit policy is 0 for success,
 1 for runtime/device failure or unresolved doctor findings, and 2 for usage
@@ -61,25 +54,27 @@ or configuration errors. Setup interruption returns 130; supervisor launch
 failure returns 127 and stop escalation returns 1, otherwise child status is
 preserved.
 
-Commands without JSON output (`setup`, `daemon`, `supervise`,
-`gello-calibrate`) reject the global `--json` option with usage exit code 2.
-`doctor` and `discover` support `--json`; `robot-infra --json discover` prints
+Commands without JSON output (`setup`, `daemon`, `supervise`) reject the global `--json` option with usage exit code 2.
+`doctor` and `discover` support `--json`; `rwrl --json discover` prints
 `schema_version: 1` and the lists `cameras`, `teleops`, `can_interfaces`,
 `hosts`, `hid_devices` and `unknown_hid` (see [Plug in and discover](#2-plug-in-and-discover)).
 `supervise` retains its `-- <child command...>` boundary; child flags are passed
-to the child unchanged. Each native command's `--help` lists its original
-module flags. `gello-calibrate` prints a teleop YAML block;
+to the child unchanged. `teleop calibrate --backend gello` prints a teleop YAML block;
 `setup --only teleop --calibrate` runs the same calibration in the wizard and
-writes station YAML. The Python module entry point remains a compatibility alias.
+writes station YAML.
 
 ## Install
 
-Requires Python >= 3.10.
+Requires Python >= 3.10. From the repository root, project environment active:
 
 ```bash
-pip install -e .                    # core: devices, discovery, doctor, fake backends
+pip install -e .                    # core: devices, discovery, doctor, rwrl, fake backends
 pip install -e '.[franky,grpc]'     # e.g. a Franka robot PC running the daemon
 ```
+
+`bash scripts/install.sh --daemon-only` does the second line in a new `.venv`. The learning
+side (training, recording, deployment, `rwrl teleop run`) is the `learning` extra with the
+`rl-garden/` submodule: `pip install -e ./rl-garden -e '.[learning]'`.
 
 | Extra | Installs | You need it when | Machine |
 |---|---|---|---|
@@ -90,11 +85,11 @@ pip install -e '.[franky,grpc]'     # e.g. a Franka robot PC running the daemon
 | `spacemouse` | `hidapi==0.14.0.post4` (trezor/cython-hidapi, import `hid`) | `teleop: {backend: spacemouse}` (in-tree reader and discovery) | robot PC |
 | `gello` | `dynamixel-sdk>=3.7.31,<3.9` | `teleop: {backend: gello}` (GELLO leader arm) and its calibration CLI | robot PC |
 | `gello-events` | `evdev` | a gello `event_device` (pedal or keyboard toggle and events, Linux) | robot PC |
-| `grpc` | `grpcio>=1.60` | the daemon (`robot-infra daemon`) and `RemoteRobot` | robot PC **and** GPU machine |
-| `jpeg` | `pillow`, `opencv-python-headless` (`cv2`) | `robot-infra daemon --jpeg-quality N`; the JPEG path in `server/codec.py` imports `cv2` | robot PC **and** GPU machine |
-| `real` | `flask`, `pyzmq`, `scipy`, `pyspacemouse` | legacy Flask bridge/gripper server and the legacy `teleop/spacemouse/` (old `read_all()` API, separate from the in-tree reader; ROS1 must be installed separately) | robot PC |
-| `sim` | `mani_skill` | the ManiSkill impedance controllers in `controller/simulator/` | GPU machine |
-| `dev` | `pytest` | running the tests | any |
+| `grpc` | `grpcio>=1.60` | the daemon (`rwrl daemon`) and `RemoteRobot` | robot PC **and** GPU machine |
+| `jpeg` | `pillow`, `opencv-python-headless` (`cv2`) | `rwrl daemon --jpeg-quality N`; the JPEG path in `server/codec.py` imports `cv2` | robot PC **and** GPU machine |
+| `legacy-bridge` | `flask`, `pyzmq`, `scipy`, `pyspacemouse` | legacy Flask bridge/gripper server and the legacy `teleop/spacemouse/` (old `read_all()` API, separate from the in-tree reader; ROS1 must be installed separately) | robot PC |
+| `sim` | `mani_skill` | the ManiSkill impedance controllers in `controller/simulator/` and the ManiSkill examples | GPU machine |
+| `dev` | `pytest`, `scipy` | running the tests | any |
 
 Vendor SDKs are imported lazily. The core package, the CLIs and `--mock` runs work
 without any SDK installed.
@@ -106,7 +101,7 @@ the RealSense cameras and the GELLO leader arm(s) (USB), then run on the robot P
 
 ```bash
 pip install -e '.[franky,grpc,realsense,gello]'
-robot-infra setup
+rwrl setup
 ```
 
 It probes the hardware (TCP 22/443/1337 of `172.16.0.2`, `172.16.1.2`, `$ROBOT_IP` and
@@ -127,22 +122,26 @@ a servo step cap `max_delta_per_step: {xyz_m: 0.05, joint_rad: 0.04}` (`--max-de
 The daemon, the doctor and discovery find the station yaml without `--station`. They take the
 first of:
 
-1. `$ROBOT_INFRA_CONFIG`
+1. `$RWRL_STATION`
 2. `./local/station.yaml` (relative to the current directory; the wizard's default, `--scope local`; `local/` is git-ignored)
-3. `$XDG_CONFIG_HOME/robot_infra/station.yaml`, default `~/.config/robot_infra/station.yaml` (`--scope user`)
+3. `$XDG_CONFIG_HOME/rwrl/station.yaml`, default `~/.config/rwrl/station.yaml` (`--scope user`)
+
+For one release the pre-0.1.0 names are still read after their replacements: `$ROBOT_INFRA_CONFIG`
+after `$RWRL_STATION`, and `~/.config/robot_infra/station.yaml` after the user location; `rwrl doctor`
+reports either as a `WARN` with the migration command.
 
 `--station <yaml>` still wins over all three.
 
 ```bash
-robot-infra setup --mock                     # canned hardware and a simulated GELLO; the doctor runs with --mock
-robot-infra setup --station local/station.yaml  # the old file's values are the defaults
-robot-infra setup --station local/station.yaml --only cameras   # redo one section: cameras | teleop | daemon
-robot-infra setup --non-interactive --mock --arms 1 --arm-names arm --robot-ip 172.16.0.2 \
+rwrl setup --mock                     # canned hardware and a simulated GELLO; the doctor runs with --mock
+rwrl setup --station local/station.yaml  # the old file's values are the defaults
+rwrl setup --station local/station.yaml --only cameras   # redo one section: cameras | teleop | daemon
+rwrl setup --non-interactive --mock --arms 1 --arm-names arm --robot-ip 172.16.0.2 \
     --arm-backend franky --gripper franky --home-joints 0,-0.785,0,-2.356,0,1.571,0.785 \
     --cameras 123422070001=wrist --teleop none --daemon-port 50051 --output /tmp/station.yaml
 ```
 
-Every question has a flag (`robot-infra setup --help`); per-arm flags take one value
+Every question has a flag (`rwrl setup --help`); per-arm flags take one value
 per arm or one for all arms. `--non-interactive` fails on the first question that has neither a
 flag nor a `--station` value; `--non-interactive --station X` rewrites `X` unchanged. An existing file
 is first copied to `station.yaml.bak.<UTC %Y%m%dT%H%M%SZ>`, then replaced atomically. A probed
@@ -151,8 +150,7 @@ value is required unless `--allow-unprobed`.
 
 ### SpaceMouse Python dependencies and udev
 
-In the existing project environment, the version chain is the repository-root
-`spacemouse` extra → `rlgarden-robot-infra[spacemouse]==0.0.1` →
+In the existing project environment, the `spacemouse` extra installs
 `hidapi==0.14.0.post4` (trezor/cython-hidapi, import `hid`). On the NUC/device host,
 repository root, project environment active:
 
@@ -169,12 +167,12 @@ doctor and `open()` match the exact vendor and product id pair of that merged ta
 other devices of the same vendor (for example a Logitech `046d` keyboard receiver) are not
 taken for a SpaceMouse. It uses `hid.device()` and does not import
 `pyspacemouse`/`easyhid`. Do not install the different distribution named `hid`.
-The legacy `real` extra and `SpaceMouseExpert` still use their existing API.
+The legacy `legacy-bridge` extra and `SpaceMouseExpert` still use their existing API.
 For a fresh project environment use the installer on the NUC, repository root,
 no environment active:
 
 ```bash
-bash scripts/install.sh --extras franka-gello,spacemouse
+bash scripts/install.sh --extras learning,franka-gello,spacemouse
 source .venv/bin/activate
 ```
 
@@ -183,13 +181,13 @@ system `libhidapi` lookup through easyhid; the wheel's ELF/system-library
 requirements still need a clean-machine check. Installation and device operation
 are **not yet verified on hardware**.
 
-The rules file ships as `robot_infra.setup/99-spacemouse.rules`, permitting vendor
+The rules file ships as `real_world_rl.setup/99-spacemouse.rules`, permitting vendor
 `256f` and `046d` hidraw devices with `MODE="0664", GROUP="plugdev"`. Install it
 once on the NUC, repository root, any shell (no project environment required),
 with sudo permission:
 
 ```bash
-sudo cp robot_infra/robot_infra/setup/99-spacemouse.rules /etc/udev/rules.d/
+sudo cp real_world_rl/setup/99-spacemouse.rules /etc/udev/rules.d/
 sudo usermod -aG plugdev "$USER"
 sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw
 ```
@@ -199,7 +197,7 @@ NUC from any directory, **project environment active**, with sudo permission,
 copy the packaged file below, then run the same group/reload commands:
 
 ```bash
-sudo cp "$(python -c 'import robot_infra.setup, os; print(os.path.dirname(robot_infra.setup.__file__))')/99-spacemouse.rules" /etc/udev/rules.d/
+sudo cp "$(python -c 'import real_world_rl.setup, os; print(os.path.dirname(real_world_rl.setup.__file__))')/99-spacemouse.rules" /etc/udev/rules.d/
 ```
 
 See [SpaceMouse installation](teleop#spacemouse-installation-and-linux-permissions)
@@ -219,8 +217,8 @@ on top of a running daemon, see the real-world tutorial
 A robot config is one YAML mapping with a `type` key. It can also be nested under a
 top-level `robot:` key. Unknown keys are rejected with the list of valid ones. Omitted
 keys take the defaults shown below. Full annotated copies are in
-[`docs/robot.franka.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/robot.franka.example.yaml) and
-[`docs/robot.piper.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/robot.piper.example.yaml). The
+[`examples/stations/robot.franka.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/stations/robot.franka.example.yaml) and
+[`examples/stations/robot.piper.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/stations/robot.piper.example.yaml). The
 [setup wizard](#setup-wizard) writes this file for a Franka station.
 
 A station with several robots (for example two Frankas for bimanual work) lists one robot
@@ -241,10 +239,10 @@ robots:
     daemon: {bind: 0.0.0.0:50052, token: null}
 ```
 
-`robot-infra daemon` then starts one daemon process per robot, and
-`robot-infra doctor` checks each robot in turn; `--robot <name>` picks one. A full
+`rwrl daemon` then starts one daemon process per robot, and
+`rwrl doctor` checks each robot in turn; `--robot <name>` picks one. A full
 example with two GELLOs and three cameras is
-[`docs/station.bimanual.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/station.bimanual.example.yaml).
+[`examples/stations/station.bimanual.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/stations/station.bimanual.example.yaml).
 `Robot.from_yaml` reads single-robot files without a `daemon:` block only.
 
 Upper-layer packages can register additional robot-mapping sections through
@@ -253,17 +251,11 @@ Upper-layer packages can register additional robot-mapping sections through
 without being device configuration: the loader removes each registered key before
 `RobotConfig.from_dict`, validates its value, and stores the returned value in
 `StationRobot.sections`. The device layer does not interpret section contents.
-By default (`sections=None`), these loaders discover validators from installed
-`robot_infra.station_sections` entry points: the entry-point name is the section
-name and its loaded object is the validator. Discovery is cached per process;
-`discover_station_sections.cache_clear()` refreshes it. Load failures raise an
-error naming the section and declaring distribution. An explicit mapping replaces
-discovery; `sections={}` selects strict device parsing. This applies to
-`load_config` and `load_config_with_env` as well, including daemon config loading.
-A host with only robot_infra installed rejects an upper-layer section unless its
-declaring package is installed; the unknown-key message identifies the entry-point
-group and discovered section names. The device layer does not import an upper-layer
-package directly.
+Without sections (`sections=None` or `{}`) these loaders, and `load_config` and
+`load_config_with_env`, parse strictly; there is no entry-point discovery. real_world_rl's
+sections (`teleop_profiles`) are registered by `real_world_rl.station.load_station` and
+`load_station_with_env`, which every `rwrl` command uses, the daemon, setup, discover and
+the device doctor included. An unknown key names that loader and the registered section names.
 Unregistered unknown keys still fail; single-robot and `robots:` mappings both
 support sections. The setup wizard renders device configuration, not upper-layer
 sections.
@@ -355,7 +347,7 @@ Notes:
 Build a robot without touching hardware to check the file:
 
 ```python
-from robot_infra.devices import Robot
+from real_world_rl.devices import Robot
 
 robot = Robot.from_yaml("robot.yaml")   # builds parts; does not connect
 print(robot.describe_text())
@@ -374,7 +366,7 @@ With a `teleop:` section a last line is added, for example `  teleop: SpaceMouse
 ### 2. Plug in and discover
 
 ```bash
-robot-infra discover --station robot.yaml
+rwrl discover --station robot.yaml
 ```
 
 Discovery only probes. It never connects to a robot. `--station` is optional: the given
@@ -384,7 +376,7 @@ TCP-probed on ports 22, 80, 443, 1337 and 50051.
 On a machine with nothing attached (real output):
 
 ```text
-$ robot-infra discover --station robot.yaml
+$ rwrl discover --station robot.yaml
 cameras:
   none
 teleops:
@@ -402,7 +394,7 @@ With hardware attached, the lines take the form `realsense: <serial>, <serial>`,
 `can0: operstate=up bitrate=1000000`, `172.16.0.2: ping=ok open ports=<list>` and
 `/dev/hidraw0`. The `fake` backends are not listed.
 
-`robot-infra --station robot.yaml --json discover` (or `rwrl --json discover`) prints the same
+`rwrl --station robot.yaml --json discover` (or `rwrl --json discover`) prints the same
 report as one JSON object: `schema_version: 1` and six lists, each empty when nothing is found,
 `cameras` (`backend`, `serial`), `teleops` (`backend`, `device`), `can_interfaces` (`name`,
 `operstate`, `bitrate`), `hosts` (`ip`, `ping_ok`, `open_ports`), `hid_devices` (paths) and
@@ -428,18 +420,24 @@ Without `--station` and without a station file, `hosts:` prints `none`.
 ### 3. Check with the doctor
 
 ```bash
-robot-infra doctor --station robot.yaml [--robot NAME] [--mock] [--fix] [--json] [--install-sdk [--yes]]
+rwrl doctor --station robot.yaml [--robot NAME] [--mock] [--fix] [--json] [--install-sdk [--yes]]
 ```
 
+`rwrl doctor` runs the device checks below for every station robot, next to its host and
+project checks, and reports each one as a `<robot>.<check>` row (for example `arm.handshake`)
+with `PASS`, `FAIL`, `WARN` or `SKIPPED`; see [cli.md](cli#robot-host-diagnosis-and-repair)
+for its report, flags and exit codes. The `[layer/5]` listings in this section show the
+device checks as the device doctor library (`real_world_rl.doctor.cli`) formats them, which is
+also what the `rwrl daemon` preflight prints.
+
 Without `--station` the doctor checks the [station file](#setup-wizard). A station with several
-robots is checked robot by robot (`== robot '<name>' ==` before each report, an `overall:` line
-at the end); `--robot NAME` checks one.
+robots is checked robot by robot; `--robot NAME` checks one.
 
 The doctor runs six layers in order, 0 to 5 (a `teleop:` section adds checks to layers 0, 1, 2 and 4):
 
 | Layer | Checks | Notes |
 |---|---|---|
-| 0 `deps` | the pip extras this robot needs are installed: one per backend (`franky`, `pyagxarm`, `piper-sdk`, `realsense`, `spacemouse`, `gello`, plus `gello-events` for a gello `event_device`), and `grpc` when the robot's yaml has a `daemon:` block. FAIL `missing extras for this station: franky, gello`, hint `pip install -e 'robot_infra[franky,gello]'`; OK `extras ok: franky, gello, grpc`. Without a `daemon:` block (the single-process route) a missing `grpc` is a WARN `optional, not installed: grpc (daemon route)`; a missing `jpeg` is only mentioned | with `--mock` the fakes need none and grpc is never required |
+| 0 `deps` | the pip extras this robot needs are installed: one per backend (`franky`, `pyagxarm`, `piper-sdk`, `realsense`, `spacemouse`, `gello`, plus `gello-events` for a gello `event_device`), and `grpc` when the robot's yaml has a `daemon:` block. FAIL `missing extras for this station: franky, gello`, hint `pip install -e '.[franky,gello]' (from the repository root)`; OK `extras ok: franky, gello, grpc`. Without a `daemon:` block (the single-process route) a missing `grpc` is a WARN `optional, not installed: grpc (daemon route)`; a missing `jpeg` is only mentioned | with `--mock` the fakes need none and grpc is never required |
 | 1 `sdk` | each backend name resolves and its SDK imports (`sdk:arm`, `sdk:gripper`, `sdk:camera:<name>`, `sdk:teleop:<backend>`) | an unknown backend skips layers 3-5 |
 | 2 `os` | ping `robot_ip` and port 1337 (informational); CAN interface exists / is up / bitrate; camera serial attached; `os:teleop:<name>` (a device of that backend is discovered); `os:hid` (a readable and writable `/dev/hidraw*` exists, SpaceMouse only); `os:serial` (the gello `port` exists and is readable and writable; `--fix` tries `setfacl -m u:$USER:rw <port>` without sudo); `os:groups` (the user's login session is in `dialout` for the gello port and `input` for its `event_device`); `os:brltty` (brltty would claim a CH340 adapter); `os:latency_timer` (an FTDI adapter's `latency_timer` is 1 ms) | driven by config fields; skipped for backends that need no SDK (fakes); never runs sudo |
 | 3 `handshake` | takes the robot's device claim (unless `claim: false`), then `robot.connect()` | a failure (including a held claim) skips layers 4-5 |
@@ -454,15 +452,13 @@ Flags:
 
 - `--mock` swaps every backend for its fake and skips layer 2. Use it to check the YAML and
   the install with no hardware.
-- `--fix` runs the autofix attached to a failed check, then re-runs that check. The useful
-  autofixes are `arm.recover()` for a Franka in Reflex/UserStopped/Guiding mode
-  (`mode:robot_mode`), `camera.reopen()` for a camera that delivers no frames, and a
-  non-privileged `setfacl` for a gello port this user cannot open (`os:serial`).
-- `--json` wraps the original device report under `results`, with the same
-  `schema_version: 1`, `status` (`PASS` or `FAIL`), `checks` and `repairs` envelope
-  as `rwrl doctor`. The device doctor has empty host `checks`/`repairs` lists.
-  Its inner report is a list of `{layer, name, ok, message, hint, skipped, warning}` objects (several
-  robots: `{<name>: [...]}`).
+- `rwrl doctor --fix` repairs the host and software only; it never recovers or reopens a
+  device. A Franka in Reflex/UserStopped/Guiding mode (`mode:robot_mode`) is cleared with
+  `rwrl recover`, and a camera that delivers no frames is checked again with `rwrl status`
+  after reconnecting it; the device rows' hints say so.
+- `--json` prints `rwrl doctor`'s report (`schema_version: 1`, `status`, `checks`,
+  `repairs`); the device checks of each robot are under `results` as a list of
+  `{layer, name, ok, message, hint, skipped, warning}` objects keyed by robot name.
 - `--install-sdk` (with `--yes`: without asking) installs the franky wheel that matches the
   robot after a libfranka version mismatch; see
   [Installing the right franky wheel](#installing-the-right-franky-wheel).
@@ -473,10 +469,9 @@ Flags:
 
 The doctor connects to the robot and disconnects it again. It never powers anything off.
 
-A `--mock` run of the Franka example:
+The device checks of a `--mock` run of the Franka example:
 
 ```text
-$ robot-infra doctor --station robot.yaml --mock
 [0/5] deps ... OK  no extras needed (fake or SDK-free backends)
 [1/5] sdk:arm ... OK  no SDK needed
 [1/5] sdk:gripper ... OK  no SDK needed
@@ -495,21 +490,20 @@ summary: 9 ok, 0 failed, 3 skipped
 The same config on a machine with no franky, no robot and no camera:
 
 ```text
-$ robot-infra doctor --station robot.yaml
 [0/5] deps ... FAIL  missing extras for this station: franky
-    hint: pip install -e 'robot_infra[franky]' (from the repository root; or pip install 'rlgarden-robot-infra[franky]'); if the handshake then reports a libfranka mismatch, rerun the doctor with --install-sdk
+    hint: pip install -e '.[franky]' (from the repository root); if the handshake then reports a libfranka mismatch, rerun the doctor with --install-sdk
 [1/5] sdk:arm ... FAIL  FrankyArm needs the 'franky' package
-    hint: pip install franky-control (or: pip install 'rlgarden-robot-infra[franky]')
+    hint: pip install franky-control (or, from the repository root: pip install -e '.[franky]')
 [1/5] sdk:gripper ... FAIL  FrankyGripper needs the 'franky' package
-    hint: pip install franky-control (or: pip install 'rlgarden-robot-infra[franky]')
+    hint: pip install franky-control (or, from the repository root: pip install -e '.[franky]')
 [1/5] sdk:camera:wrist ... OK  'pyrealsense2' importable
 [2/5] os:ping ... FAIL  172.16.0.2 does not reply
     hint: check: robot powered on and brakes released; Desk reachable at https://172.16.0.2/desk; you hold control in Desk; FCI activated (Desk → Activate FCI); cable on the Control port; firewall allows UDP
 [2/5] os:tcp ... OK  port 1337 closed (informational)
 [2/5] os:camera:wrist ... FAIL  no RealSense device found (serial unset)
-    hint: plug in the camera and run `robot-infra discover`
+    hint: plug in the camera and run `rwrl discover`
 [3/5] handshake ... FAIL  FrankyArm needs the 'franky' package
-    hint: pip install franky-control (or: pip install 'rlgarden-robot-infra[franky]')
+    hint: pip install franky-control (or, from the repository root: pip install -e '.[franky]')
 [4/5] feedback ... SKIP  skipped: handshake failed
 [5/5] mode ... SKIP  skipped: handshake failed
 summary: 2 ok, 6 failed, 2 skipped
@@ -519,7 +513,6 @@ With a `teleop: {backend: spacemouse}` section, `--mock` swaps the teleop for th
 (its options are dropped) and the extra lines are:
 
 ```text
-$ robot-infra doctor --station robot.yaml --mock
 ...
 [1/5] sdk:teleop:fake ... OK  no SDK needed
 [2/5] os:teleop:teleop ... SKIP  skipped (--mock)
@@ -534,7 +527,7 @@ lines read (the `os:hid` line is only checked for the SpaceMouse backend):
 [1/5] sdk:teleop:spacemouse ... FAIL  SpaceMouse needs the 'hidapi==0.14.0.post4' distribution (import hid)
     hint: pip install -e '.[spacemouse]'
 [2/5] os:teleop:teleop ... FAIL  no 'spacemouse' teleop device found
-    hint: plug in the teleop device and run `robot-infra discover`
+    hint: plug in the teleop device and run `rwrl discover`
 [2/5] os:hid ... FAIL  no HID device found
     hint: no /dev/hidraw* node: check the USB cable and port; inside Docker pass it with `docker run --device=/dev/hidrawN`
 ```
@@ -557,7 +550,7 @@ The Piper example with no CAN adapter plugged in (trimmed):
     hint: plug in the USB-CAN adapter and run: bash can_activate.sh can0 1000000  (piper_sdk) or: sudo ip link set can0 up type can bitrate 1000000
 ```
 
-Without pyAgxArm installed, the SDK hint reads `pip install 'rlgarden-robot-infra[pyagxarm]'  (pyAgxArm is installed from GitHub)`.
+Without pyAgxArm installed, the SDK hint reads `pip install -e '.[pyagxarm]' (from the repository root; pyAgxArm is installed from GitHub)`.
 pyAgxArm is not on PyPI, so the extra installs it from GitHub.
 
 #### Troubleshooting
@@ -567,9 +560,9 @@ values are filled in from your config.
 
 | Symptom | Where / what you see | What to do |
 |---|---|---|
-| Missing pip extras | `deps` FAIL `missing extras for this station: franky, gello`, hint `pip install -e 'robot_infra[franky,gello]' ...` | Run the quoted command from the repository root (the list is exactly the missing extras). |
+| Missing pip extras | `deps` FAIL `missing extras for this station: franky, gello`, hint `pip install -e '.[franky,gello]' ...` | Run the quoted command from the repository root (the list is exactly the missing extras). |
 | Franka unreachable: robot off, brakes locked, no control or FCI in Desk, cable on the Arm port, firewall | `os:ping` FAIL `<ip> does not reply` or `handshake` FAIL `cannot reach Franka at <ip>: ...` (for example `libfranka: Connection to FCI refused. Please install FCI feature or enable FCI mode in Desk.`), hint `check: robot powered on and brakes released; Desk reachable at https://<ip>/desk; you hold control in Desk; FCI activated (Desk → Activate FCI); cable on the Control port; firewall allows UDP` | Work through the hint in order. A Desk page that loads is not enough: you must hold control and FCI must be activated. Plug the PC into the Control box (not the arm base). Allow UDP from the robot through the firewall. |
-| libfranka version mismatch | `handshake` FAIL `libfranka mismatch: robot server 10, installed library 9`, hint `the robot server version 10 comes from libfranka's handshake error (authoritative); to cross-check, read the system version in Desk → Settings → System and look it up in the compatibility matrix https://frankarobotics.github.io/docs/compatibility.html; then: robot-infra doctor --station <cfg> --install-sdk` | See [Installing the right franky wheel](#installing-the-right-franky-wheel). `mode:libfranka_version` shows the installed libfranka once connected. |
+| libfranka version mismatch | `handshake` FAIL `libfranka mismatch: robot server 10, installed library 9`, hint `the robot server version 10 comes from libfranka's handshake error (authoritative); to cross-check, read the system version in Desk → Settings → System and look it up in the compatibility matrix https://frankarobotics.github.io/docs/compatibility.html; then: rwrl doctor --station <cfg> --install-sdk` | See [Installing the right franky wheel](#installing-the-right-franky-wheel). `mode:libfranka_version` shows the installed libfranka once connected. |
 | User not in `dialout` / `input` | `os:groups` FAIL `not in group(s) dialout, input; no read/write access to [...]` (WARN when an ACL or udev rule grants access anyway), hint `sudo usermod -aG dialout,input $USER, then log out and back in` | Run the command, then log in again: a running session keeps its old groups. |
 | Gello port not readable | `os:serial` FAIL `no read/write access to <port>`, hint `grant this user access now: setfacl -m u:$USER:rw <port> ...` | `--fix` tries the `setfacl` without sudo; otherwise prefix sudo. An ACL is lost on replug; the group or a udev rule is permanent. |
 | brltty claims a CH340 adapter | `os:brltty` FAIL `brltty active and a CH340 adapter (USB id 1a86) is attached; brltty has likely claimed <port>` (WARN while the port still exists), hint `sudo systemctl mask --now brltty-udev.service brltty.service, then replug the adapter` | Mask brltty (a `--runtime` mask is lost on reboot), then replug. |
@@ -580,7 +573,7 @@ values are filled in from your config.
 | Piper does not enable (power, e-stop) | `handshake` FAIL `Piper on 'can0' did not enable within 5s`, hint `check that the arm is powered, that 'can0' is up at 1000000 bit/s, and that its emergency stop is released` | Power the arm, release the e-stop, rerun. `mode:piper_status` names the arm status once connected. |
 | No CAN feedback (arm in master/teach mode) | `handshake` FAIL `... enabled but sent no joint feedback within 2s`, or `mode:follower` FAIL `no joint feedback`; hint `no CAN feedback: the arm may be in master/teach mode; switch it to follower (slave) mode and power-cycle` | Switch the arm to follower (slave) mode and power-cycle it. |
 | Wrong Piper firmware profile (pyagxarm) | `handshake` FAIL `firmware probe ... failed` / `cannot map Piper firmware ...`, hint `set firmware_profile explicitly (default\|v183\|v188\|v189) in the robot config` | Set `firmware_profile` in the yaml. |
-| Camera serial not found | `os:camera:<name>` FAIL `camera '<name>' serial '<s>' not found`, hint `set serial; discovered: [...]` (with `serial` unset: `no RealSense device found (serial unset)` or `serial unset and N devices attached; set serial to one of [...]`); `handshake` FAIL `RealSense serial '<s>' for camera '<name>' not attached` | Copy a serial from `robot-infra discover`. With more than one camera attached, `serial` is required. |
+| Camera serial not found | `os:camera:<name>` FAIL `camera '<name>' serial '<s>' not found`, hint `set serial; discovered: [...]` (with `serial` unset: `no RealSense device found (serial unset)` or `serial unset and N devices attached; set serial to one of [...]`); `handshake` FAIL `RealSense serial '<s>' for camera '<name>' not attached` | Copy a serial from `rwrl discover`. With more than one camera attached, `serial` is required. |
 | Camera gives no frames | `feedback:camera:<name>` FAIL `no frames within 2s`, hint `check USB 3 bandwidth; try another port; run with --fix to reopen`; or `RealSense '<s>' failed to start`, hint `check the USB 3 cable/port and udev rules (librealsense scripts/setup_udev_rules.sh)` | Use a USB 3 port and cable (not a hub shared with other cameras), install the librealsense udev rules, then try `--fix`. |
 | Daemon unreachable | client `TransportError: robot daemon unreachable at <addr>` | Start the daemon, check `--bind`, the address and the firewall. |
 | Token mismatch | client `TransportError: token mismatch`, hint `pass the same --token to the daemon and the remote config` | Use the same token on both sides. |
@@ -594,8 +587,8 @@ version. A robot whose robot server version differs refuses the handshake, and t
 reports `libfranka mismatch: robot server <N>, installed library <M>`. Then:
 
 ```bash
-robot-infra doctor --station robot.yaml --install-sdk         # asks before installing
-robot-infra doctor --station robot.yaml --install-sdk --yes   # installs without asking
+rwrl doctor --station robot.yaml --install-sdk         # asks before installing
+rwrl doctor --station robot.yaml --install-sdk --yes   # installs without asking
 ```
 
 With `--install-sdk` the doctor prints the robot server version from libfranka's handshake error
@@ -629,7 +622,7 @@ versioned JSON envelope with host checks and repairs; its device probes never re
 
 ```bash
 pip install -e '.[grpc]'   # plus the robot's backend extras
-robot-infra daemon --station robot.yaml --bind 0.0.0.0:50051 [--token T] [--watchdog-s 0.5] [--no-preflight]
+rwrl daemon --station robot.yaml --bind 0.0.0.0:50051 [--token T] [--watchdog-s 0.5] [--no-preflight]
 ```
 
 | Flag | Default | Meaning |
@@ -640,7 +633,7 @@ robot-infra daemon --station robot.yaml --bind 0.0.0.0:50051 [--token T] [--watc
 | `--token` | the robot's `daemon.token`, else none | shared secret; clients must send the same one (gRPC metadata `x-robot-token`) (single robot only) |
 
 With several robots and no `--robot`, the command is a supervisor: it starts
-`robot-infra daemon --station <station> --robot <name>` per robot (each in its own
+`rwrl daemon --station <station> --robot <name>` per robot (each in its own
 process session, with `--watchdog-s`, `--jpeg-quality`, `--no-preflight` and `--transport`
 passed on), forwards SIGINT/SIGTERM to them, waits for all and exits with the first non-zero
 child exit code. `--bind`/`--token` are then an error (set `daemon.bind`/`daemon.token` per
@@ -659,7 +652,7 @@ therefore sees compressed pixels, so **train and deploy with the same value** (o
 value is reported by `robot.describe` as the top-level `image_encoding` (`{"jpeg": 80}`, or `null`
 when raw) and as `robot.cameras["wrist"].image_encoding` on the client. A client without
 Pillow/OpenCV fails at `connect()` with `SdkMissing: JPEG frames need Pillow or OpenCV`
-(hint `pip install "rlgarden-robot-infra[jpeg]"`).
+(hint `pip install -e '.[jpeg]' (from the repository root)`).
 
 Daemon and client ship from the same repo; upgrade the **client first, then the daemon**. A new
 daemon's `arm.health` carries two extra fields (`safety_clips`, `safety_rejects`) that a
@@ -673,7 +666,7 @@ What happens:
    `FIRMWARE_PROFILE=v188`. `ROBOT_IP` and `CAN_INTERFACE` apply only if the yaml sets
    `robot_ip: ""` / `can_interface: ""`, because both have non-empty defaults. A camera
    with an empty `serial` takes the serial when exactly one camera of its backend is
-   attached. The daemon, the doctor and `robot-infra discover --station` all apply
+   attached. The daemon, the doctor and `rwrl discover --station` all apply
    this autofill; `Robot.from_yaml` reads the yaml as written.
 2. **Preflight.** Unless you pass `--no-preflight`, the full doctor (not `--mock`) runs
    and prints its report. If any check fails, the daemon prints `preflight failed; fix the
@@ -764,8 +757,8 @@ pip install -e '.[grpc]'
 ```
 
 ```python
-import robot_infra.server  # registers robot type "remote"
-from robot_infra.devices import ControlMode, Robot
+import real_world_rl.server  # registers robot type "remote"
+from real_world_rl.devices import ControlMode, Robot
 
 robot = Robot.from_dict({"type": "remote", "address": "robot-pc:50051", "token": "T"})
 robot.connect()                       # builds arm/gripper/cameras from the daemon's describe
@@ -778,7 +771,7 @@ robot.arm.set_control_mode(ControlMode.IDLE)
 robot.disconnect()
 ```
 
-Without `import robot_infra.server`, `Robot.from_dict` raises
+Without `import real_world_rl.server`, `Robot.from_dict` raises
 `unknown robot type 'remote'; registered: ['franka', 'piper']`.
 
 - Actions are nested per part, and the arm key depends on the control mode: `tcp_pose`
@@ -793,9 +786,9 @@ Without `import robot_infra.server`, `Robot.from_dict` raises
 - For single-machine use without gRPC, wrap a local robot in-process:
 
   ```python
-  from robot_infra.devices import Robot
-  from robot_infra.server import RemoteRobot, RobotService
-  from robot_infra.server.transport import LocalClient
+  from real_world_rl.devices import Robot
+  from real_world_rl.server import RemoteRobot, RobotService
+  from real_world_rl.server.transport import LocalClient
 
   service = RobotService(Robot.from_yaml("robot.yaml"), watchdog_s=0.5)
   robot = RemoteRobot.from_client(LocalClient(service))   # same API as above, incl. watchdog
@@ -811,7 +804,7 @@ Without `import robot_infra.server`, `Robot.from_dict` raises
 
   ```python
   import numpy as np
-  from robot_infra.devices import SafetyViolation
+  from real_world_rl.devices import SafetyViolation
 
   robot.arm.set_control_mode(ControlMode.JOINT_SERVO)
   robot.arm.servo_joints(np.full(7, 5.0))      # no error: clipped on the daemon, safety_clips += 1
@@ -835,7 +828,7 @@ On the robot PC, you can drive the device layer directly:
 
 ```python
 import numpy as np
-from robot_infra.devices import ControlMode, Robot
+from real_world_rl.devices import ControlMode, Robot
 
 robot = Robot.from_yaml("robot.yaml")
 robot.connect()
@@ -868,9 +861,9 @@ use `rwrl supervise` and `rwrl record`. Without a daemon, the robot process driv
 | `--long-op-s` | `60.0` | silence allowed after the child announces a long operation (an env reset) |
 | `--log` | none | jsonl: pid, escalations with monotonic timestamps, exit code/signal |
 
-The child runs in its own session and receives the write end of a pipe in `ROBOT_INFRA_HEARTBEAT_FD`. `robot_infra.supervise.Heartbeat.from_env()` is the child side: `beat()` once per step, `begin_long_operation()` before a reset. Without the variable it does nothing. Ctrl-C, SIGTERM or a closed terminal reach only the supervisor, which forwards SIGINT and waits for the child; it exits with the child's code, non-zero after an escalation. If the supervisor dies, the child gets SIGINT and its next heartbeat raises `SupervisorLost`. Linux only (prctl, process groups).
+The child runs in its own session and receives the write end of a pipe in `RWRL_HEARTBEAT_FD`. `real_world_rl.supervise.Heartbeat.from_env()` is the child side: `beat()` once per step, `begin_long_operation()` before a reset. Without the variable it does nothing. Ctrl-C, SIGTERM or a closed terminal reach only the supervisor, which forwards SIGINT and waits for the child; it exits with the child's code, non-zero after an escalation. If the supervisor dies, the child gets SIGINT and its next heartbeat raises `SupervisorLost`. Linux only (prctl, process groups).
 
-The supervisor's only lever is the kill. libfranka then drops the control connection and the robot stops at the firmware level, in `Reflex`. Clear it in Desk or with `robot-infra doctor --station robot.yaml --fix`. With the full project installed, `rwrl --station robot.yaml recover` clears it directly (it calls the arm's `recover()`, the same autofix the device doctor's `--fix` runs for a Reflex); `rwrl doctor --fix` repairs only the host and software and never recovers the arm. A controlled out-of-process `stop()` exists only on the daemon route (`--watchdog-s`). The in-process first layer is `StepWatchdog`, enabled with `real_robot.watchdog_s` (see `docs/real-world-experiments.md`).
+The supervisor's only lever is the kill. libfranka then drops the control connection and the robot stops at the firmware level, in `Reflex`. Clear it in Desk or with `rwrl --station robot.yaml recover` (it calls the arm's `recover()`); `rwrl doctor --fix` repairs only the host and software and never recovers the arm. A controlled out-of-process `stop()` exists only on the daemon route (`--watchdog-s`). The in-process first layer is `StepWatchdog`, enabled with `real_robot.watchdog_s` (see `docs/real-world-experiments.md`).
 
 ### 7. Add a teleop device
 
@@ -932,7 +925,7 @@ gives the twist `[-y, x, z, -roll, -pitch, -yaw]`, every button press is latched
 gripper target (1.0 = open at connect). Neither button raises `episode_end`. real_world_rl's
 `--teleop-device spacemouse` gives the buttons its own meaning (button 0 take-over, button 1
 gripper) and ignores `gripper` and `intervening`. It needs read/write access to
-`/dev/hidraw*`; `robot-infra doctor` checks this as `os:hid` and prints the udev
+`/dev/hidraw*`; `rwrl doctor` checks this as `os:hid` and prints the udev
 rule installation command. See [Known limitations](#known-limitations-and-needs-hardware-verification).
 
 `backend: gello` (extra `gello`, plus `gello-events` for `event_device`) is a GELLO leader arm
@@ -947,13 +940,13 @@ The gripper is `clip((raw - gripper_closed_rad) / (gripper_open_rad - gripper_cl
 from `event_device` (a pedal or keyboard on the robot PC), whose other keys raise
 `episode_end`/`success`/`failure`/`rerecord` (`event_keys`). Torque is turned off on connect and
 on disconnect; a missing servo or a failed sync read fails the poll (no stale samples). The
-full option list with defaults is in [`docs/robot.franka.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/robot.franka.example.yaml).
+full option list with defaults is in [`examples/stations/robot.franka.example.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/stations/robot.franka.example.yaml).
 Calibrate once per unit (torque off, the leader is moved by hand); the [setup wizard](#setup-wizard)
 runs these steps inline and writes the result into the station yaml. Standalone, the CLI prints
 the block to paste:
 
 ```bash
-robot-infra gello-calibrate \
+rwrl teleop calibrate --backend gello \
     --port /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_XXXX-if00-port0 \
     --joint-ids 1 2 3 4 5 6 7 --gripper-id 8 \
     --calibration-pose 0 0 0 -1.57 0 1.57 0 --joint-limits-yaml robot.yaml
@@ -991,7 +984,7 @@ Connection (ABC)                 connect()/disconnect() lifecycle, owner borrowi
             └── Robot  [type registry]  config -> arm (+ gripper) (+ cameras group)
                 ├── FrankaRobot "franka"   (FrankaConfig)
                 ├── PiperRobot  "piper"    (PiperConfig)
-                └── RemoteRobot "remote"   (RemoteRobotConfig; registered by importing robot_infra.server)
+                └── RemoteRobot "remote"   (RemoteRobotConfig; registered by importing real_world_rl.server)
 
 Robot PC:   Robot ── RobotService (method table, watchdog, DeviceClaim) ── GrpcTransport
 GPU side:   RemoteRobot ── GrpcClient (msgpack over gRPC, token metadata, read-only retry)
@@ -1104,17 +1097,19 @@ Device errors subclass `DeviceError` (a `RuntimeError`) and carry `message`, `hi
 
 ## Testing
 
+The device-layer tests are `tests/devices/` of the repository test suite. From the repository
+root, project environment active:
+
 ```bash
 pip install -e '.[dev,grpc]'
-python -m pytest tests -q
+python -m pytest tests/devices -q
 ```
 
 The tests use the fake backends and SDK stubs. No hardware is needed. The gRPC tests are
-skipped when `grpcio` is missing. Last run (remote container, Python 3.11): `486 passed`.
-The maintainers run them in a remote container:
+skipped when `grpcio` is missing. The maintainers run them in a remote container:
 
 ```bash
-docker exec <container> bash -lc 'cd <checkout>/robot_infra && python -m pytest tests -q'
+docker exec <container> bash -lc 'cd <checkout> && python -m pytest tests/devices -q'
 ```
 
 ## Known limitations and needs hardware verification
@@ -1161,18 +1156,18 @@ Nothing below has been exercised on real hardware; the fakes cover the logic onl
 ## Legacy
 
 These modules predate the device layer and are kept for existing users. Planned work is in
-[`docs/robot-infra-roadmap.md`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/docs/robot-infra-roadmap.md).
+[`docs/devices/robot-infra-roadmap.md`](https://github.com/JaimeParker/real-world-rl/blob/main/docs/devices/robot-infra-roadmap.md).
 
 - **`controller/`**: pure-torch Cartesian impedance and pose controllers (`core/`, `adapters/`),
   wrapped for ManiSkill in `controller/simulator/maniskill/` (extra `sim`). They serve
-  GPU-batched simulation, not real hardware. See [`robot_infra/controller/README.md`](https://github.com/JaimeParker/real-world-rl/blob/main/robot_infra/robot_infra/controller/README.md).
+  GPU-batched simulation, not real hardware. See [`real_world_rl/legacy/controller/README.md`](https://github.com/JaimeParker/real-world-rl/blob/main/real_world_rl/legacy/controller/README.md).
 - **`controller/real/franka_bridge.py`** and **`gripper_server.py`**: a Flask/HTTP forwarder to
   the ROS1 `serl_franka_controllers` impedance controller and the Franka Hand. The `serl_http`
   backend is their client. Run the bridge on the ROS machine with
-  `python -m robot_infra.controller.real.franka_bridge --robot_ip <ip> --port 5000` (extra
-  `real`; ROS1 is installed separately, see the module docstring).
+  `python -m real_world_rl.legacy.controller.real.franka_bridge --robot_ip <ip> --port 5000` (extra
+  `legacy-bridge`; ROS1 is installed separately, see the module docstring).
 - **`teleop/`**: the pre-device-layer teleop (`teleop/spacemouse/` on the old `pyspacemouse`
-  `read_all()` API, extra `real`; `teleop/utils/` twist teleop for Pico over ZeroMQ;
-  `teleop/examples/`). The `Teleop` part ([step 7](#7-add-a-teleop-device)) supersedes the
+  `read_all()` API, extra `legacy-bridge`; `teleop/utils/` twist teleop for Pico over ZeroMQ;
+  its inspector is `examples/run_twist_input_inspector.py`). The `Teleop` part ([step 7](#7-add-a-teleop-device)) supersedes the
   SpaceMouse code. The Pico path is not migrated yet and `real-world-rl`'s
   `--teleop-device pico` still imports these modules, so they stay until it is.

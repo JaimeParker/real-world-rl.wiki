@@ -1,10 +1,10 @@
-> Generated from `docs/tutorial/06-intervening.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/06-intervening.md` at c3b9183; edit the file in the repository, not this page.
 
 # 6. Intervening: the operator page
 
 Use this page beside the robot for [recording](tutorial-04-record-demos) and
 [HIL training](tutorial-07-hil-training). The hardware process runs directly on the NUC,
-under `robot_infra.supervise`, with the 50 Hz state-only cartesian preset.
+under `rwrl supervise`, with the 50 Hz state-only cartesian preset.
 GELLO uses `--teleop-device leader_cartesian --teleop-event-device stdin`.
 SpaceMouse uses `--teleop-device spacemouse --teleop-event-device stdin`.
 

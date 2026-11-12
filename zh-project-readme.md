@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/project-readme.md` at a8d48be; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/project-readme.md` at c3b9183; edit the file in the repository, not this page.
 
 <!-- English source: README.md -->
 
