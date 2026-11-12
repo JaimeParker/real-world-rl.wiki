@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/01-install.md` at e1b8ee2; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/01-install.md` at 1d8c79c; edit the file in the repository, not this page.
 
 # 1. From power-on to a doctor handshake
 

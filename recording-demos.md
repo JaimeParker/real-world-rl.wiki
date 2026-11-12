@@ -1,4 +1,4 @@
-> Generated from `docs/recording-demos.md` at e1b8ee2; edit the file in the repository, not this page.
+> Generated from `docs/recording-demos.md` at 1d8c79c; edit the file in the repository, not this page.
 
 # Recording demos on the real robot
 

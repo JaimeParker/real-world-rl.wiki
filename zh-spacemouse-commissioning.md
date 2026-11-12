@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/spacemouse-commissioning.md` at e1b8ee2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/spacemouse-commissioning.md` at 1d8c79c; edit the file in the repository, not this page.
 
 <!-- English source: docs/spacemouse-commissioning.md -->
 
@@ -65,6 +65,11 @@ devices:
 文件在加载时校验（构建 SpaceMouse 遥操作设备时，以及 `rwrl discover` 和 `rwrl doctor` 运行时）；任一条目无效即整表拒绝，错误信息写明文件和条目名。顶层键只能是 `schema_version: 1` 和非空的 `devices` 映射；条目键为 `hid_id`、`layout`、`led_id`、`mappings`、`button_mapping`、`axis_scale` 和 `evidence`。`hid_id` 为两个 0..0xFFFF 的整数（或文本 `"vvvv:pppp"`），在文件内唯一；local 条目只有在使用内置条目的同一 `hid_id` 时才能沿用该内置条目的名字。轴的 `channel` 为 0..255，`byte1`/`byte2` 为 1..63，`scale` 为 -1 或 1；按钮的 `channel`、`byte`（1..63）、`bit`（0..7）均为整数，或三者都为 `null`；`axis_scale` 为有限正数。
 
 **证据。** 把支持某条目的材料（HID report descriptor、每个轴和按钮的简短采集、日期）放在 `local/` 下设备表旁，并用 `evidence` 指向它，路径相对于设备表所在目录。`rwrl teleop diagnose` 在 summary 中记录解码该设备的条目（`device_spec`：名字、`hid_id`、`source` 为 `builtin` 或 `local`，local 条目另有设备表的 sha256）。录制和训练不把设备表放进参与比较的实验契约：`teleop_input` 只把 local 设备表的文件、sha256 和条目记作 provenance，`source_options` 中不含任何本机路径。
+
+```bash
+# rwrl teleop probe-hid：探测表外设备并起草条目（步骤见 docs/spacemouse-commissioning.md#site-device-table）
+rwrl --station local/station.yaml teleop probe-hid --device 256f:c63a --duration-s 10
+```
 
 **复核。** 编辑设备表后，在机器人主机的仓库根目录、激活项目环境的情况下运行：
 

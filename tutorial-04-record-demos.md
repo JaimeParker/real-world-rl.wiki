@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/04-record-demos.md` at e1b8ee2; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/04-record-demos.md` at 1d8c79c; edit the file in the repository, not this page.
 
 # 4. Record demos
 

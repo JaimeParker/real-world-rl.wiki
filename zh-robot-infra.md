@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/robot-infra.md` at e1b8ee2; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/robot-infra.md` at 1d8c79c; edit the file in the repository, not this page.
 
 <!-- English source: docs/devices/README.md -->
 
