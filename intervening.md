@@ -1,9 +1,9 @@
-> Generated from `docs/tutorial/06-intervening.md` at 1d8c79c; edit the file in the repository, not this page.
+> Generated from `docs/intervening.md` at b0fc55c; edit the file in the repository, not this page.
 
-# 6. Intervening: the operator page
+# Operator page: intervening
 
-Use this page beside the robot for [recording](tutorial-04-record-demos) and
-[HIL training](tutorial-07-hil-training). The hardware process runs directly on the NUC,
+Use this page beside the robot for [recording](tutorial-08-record-demos) and
+[HIL training](tutorial-10-hil-training). The hardware process runs directly on the NUC,
 under `rwrl supervise`, with the 50 Hz state-only cartesian preset.
 GELLO uses `--teleop-device leader_cartesian --teleop-event-device stdin`.
 SpaceMouse uses `--teleop-device spacemouse --teleop-event-device stdin`.
@@ -84,7 +84,7 @@ takeover. At the episode quota, n is disabled and q still exits. Within a
 trajectory, repeated human/policy handovers continue normally. SERL keeps its
 motion-based takeover threshold; the neutral threshold does not replace it.
 
-During [evaluation](tutorial-07-hil-training#evaluate), leave action control with the
+During [evaluation](tutorial-10-hil-training#evaluate), leave action control with the
 policy to measure autonomous success. An assisted success counts in
 `task_success_rate`, while the primary `success_rate` is
 `autonomous_success_rate`. Label-only `s`/`f` events do not count as action
@@ -123,7 +123,7 @@ The four `--teleop-lead-cap-m`, `--teleop-lead-cap-rad`,
 `experiment.teleop_control`. Keep them and the selected teleop device consistent
 through this tutorial's recording, training and deployment. Current HEAD
 compares the shared tracker block rather than physical device identity; see
-[04's compatibility note](tutorial-04-record-demos#files-and-compatibility).
+[08's compatibility note](tutorial-08-record-demos#files-and-compatibility).
 
 <details>
 <summary>Other modes: Onset arm or ramp (joint-space leader_arm only)</summary>
@@ -188,7 +188,7 @@ explicit outcomes and reset/termination rules; a TCP-position proxy remains a se
 - **Recorder**: the reward comes from your keys by default (`--no-reward-from-teleop-events` turns it
   off). `s` stores the step as a terminal success with reward 1.
 - **HIL training** (`hil_serl`, `residual_hil_serl`, `silri`): without `--classifier-checkpoint`,
-  pass `--reward-from-teleop-events` to the actor (the commands of [07](tutorial-07-hil-training) do). The
+  pass `--reward-from-teleop-events` to the actor (the commands of [10](tutorial-10-hil-training) do). The
   actor and learner log a warning when neither is set.
 
 The rule for `s`: press it **while you still hold control** in the recorder, because only intervened

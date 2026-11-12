@@ -1,6 +1,8 @@
-> Generated from `docs/tutorial/03-daemon.md` at 1d8c79c; edit the file in the repository, not this page.
+> Generated from `docs/remote-actor.md` at b0fc55c; edit the file in the repository, not this page.
 
-# 3. Process layout and optional daemon
+# Remote actor over the robot daemon
+
+For device RPCs and RemoteRobot on the GPU machine, see the [robot daemon](daemon).
 
 The main workflow runs the recorder or HIL actor on the NUC with a local
 `real_robot.robot` mapping and `arm_backend: franky`. That process opens the arm,
@@ -27,7 +29,7 @@ physical emergency stop available in both layouts.
 
 ## Start a daemon only for a remote actor
 
-First finish the [real doctor handshake](tutorial-01-install#5-configure-once-then-run-doctor).
+First finish the [real doctor handshake](tutorial-03-franka-bringup).
 Run every command in this section on the **NUC**, from the **repository root**,
 with the **project environment active**. Ensure no other process owns these devices.
 The remote route needs the `grpc` extra installed on both NUC and actor.
@@ -46,7 +48,7 @@ robot parts. Leave the terminal open. Ctrl-C stops the daemon. A multi-arm stati
 starts one daemon process per configured robot, on separate ports; the launcher
 can start both from the station file.
 
-*If not:* follow the named preflight hint in [01](tutorial-01-install). Do not run doctor
+*If not:* follow the named preflight hint in [03](tutorial-03-franka-bringup). Do not run doctor
 against the same devices while a recorder, actor or daemon owns them: the device
 claim and handshake will conflict. Doctor lists such a process as `BLOCKED`; only
 commands holding a hardware connection count, so offline `rwrl` commands such as
@@ -86,7 +88,7 @@ Check that configuration without connecting, on the actor machine, repository
 root, project environment active:
 
 ```bash
-rwrl train hil_serl --config hil.yaml --print-config
+rwrl train hil_serl --config hil.yaml --teleop-device leader_cartesian --print-config
 ```
 
 *You should see:* exactly one connection source (`remote`), the correct camera
@@ -99,5 +101,5 @@ Keyboard events belong to the actor's event source; a keyboard attached only to
 the NUC does not automatically become the remote actor's keyboard. Avoid opening
 the same GELLO independently in both processes: use the daemon's teleop part.
 
-Next: [04 Record demos](tutorial-04-record-demos), with the workflow and key migration
+Next: [08 Record demos](tutorial-08-record-demos), with the workflow and key migration
 limitations described in [00](tutorial-00-overview#known-limits).

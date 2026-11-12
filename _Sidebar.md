@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at 1d8c79c; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at b0fc55c; edit the file in the repository, not this page.
 
 ## English
 
@@ -10,23 +10,28 @@
 ### Tutorial
 
 - [0. Overview and safety](tutorial-00-overview)
-- [1. From power-on to a doctor handshake](tutorial-01-install)
-- [2. Configure the station](tutorial-02-station)
-- [3. Process layout and optional daemon](tutorial-03-daemon)
-- [4. Record demos](tutorial-04-record-demos)
-- [5. Base policy: BC or ACT](tutorial-05-base-policy)
-- [6. Intervening: the operator page](tutorial-06-intervening)
-- [7. HIL training](tutorial-07-hil-training)
-- [8. Deploy](tutorial-08-deploy)
+- [1. Install](tutorial-01-install)
+- [2. Set up the station](tutorial-02-setup)
+- [3. Bring up the Franka](tutorial-03-franka-bringup)
+- [4. Home, gripper, cameras](tutorial-04-first-motion)
+- [5. Teleop: GELLO](tutorial-05-teleop-gello)
+- [6. Teleop: SpaceMouse](tutorial-06-teleop-spacemouse)
+- [7. Teleop: leader-follower](tutorial-07-teleop-leader-follower)
+- [8. Record demos](tutorial-08-record-demos)
+- [9. Base policy: BC or ACT](tutorial-09-base-policy)
+- [10. HIL training](tutorial-10-hil-training)
+- [11. Deploy](tutorial-11-deploy)
 
 ### Reference
 
 - [rwrl: station command line](cli)
+- [rwrl doctor](doctor)
+- [The device layer](devices)
+- [The robot daemon](daemon)
 - [Teleoperation](teleop)
 - [GELLO leader arm: hardware to HIL training](gello)
 - [SpaceMouse commissioning: profiles, task-frame workspace, sessions](spacemouse-commissioning)
 - [Two arms as one env (`real_robot_bimanual`)](bimanual)
-- [The device layer](robot-infra)
 - [Arm control profiles](control-profiles)
 - [Recording demos on the real robot](recording-demos)
 - [Running and recovering real-world experiments](real-world-experiments)
@@ -44,7 +49,10 @@
 
 ### Other
 
+- [Robot Infra Roadmap](devices-roadmap)
 - [Getting started on hardware](getting-started-hardware)
+- [Operator page: intervening](intervening)
+- [Remote actor over the robot daemon](remote-actor)
 
 ## 中文 / Chinese
 
@@ -56,23 +64,28 @@
 ### 教程
 
 - [0. 总览与安全](zh-tutorial-00-overview)
-- [1. 从上电到 doctor 握手](zh-tutorial-01-install)
-- [2. 配置工作站](zh-tutorial-02-station)
-- [3. 进程布局与可选守护进程](zh-tutorial-03-daemon)
-- [4. 录制示范](zh-tutorial-04-record-demos)
-- [5. 基础策略：BC 或 ACT](zh-tutorial-05-base-policy)
-- [6. 人工介入：操作员指南](zh-tutorial-06-intervening)
-- [7. HIL 训练](zh-tutorial-07-hil-training)
-- [8. 部署](zh-tutorial-08-deploy)
+- [1. 安装](zh-tutorial-01-install)
+- [2. 设置站点](zh-tutorial-02-setup)
+- [3. 启动 Franka](zh-tutorial-03-franka-bringup)
+- [4. Home、夹爪、相机](zh-tutorial-04-first-motion)
+- [5. 遥操作：GELLO](zh-tutorial-05-teleop-gello)
+- [6. 遥操作：SpaceMouse](zh-tutorial-06-teleop-spacemouse)
+- [7. 遥操作：主臂/从臂](zh-tutorial-07-teleop-leader-follower)
+- [8. 录制示范](zh-tutorial-08-record-demos)
+- [9. 基础策略：BC 或 ACT](zh-tutorial-09-base-policy)
+- [10. HIL 训练](zh-tutorial-10-hil-training)
+- [11. 部署](zh-tutorial-11-deploy)
 
 ### 参考
 
-- [rwrl：工作站命令行](zh-cli)
+- [rwrl：站点命令行](zh-cli)
+- [rwrl doctor](zh-doctor)
+- [设备层](zh-devices)
+- [机器人守护进程](zh-daemon)
 - [遥操作](zh-teleop)
-- [GELLO 主臂 从硬件到 HIL 训练](zh-gello)
-- [SpaceMouse 调试：标定档案、任务坐标系工作区与会话](zh-spacemouse-commissioning)
+- [GELLO 主臂：从硬件到 HIL 训练](zh-gello)
+- [SpaceMouse 调试：标定档案、任务坐标系工作空间与会话](zh-spacemouse-commissioning)
 - [将两条机械臂组合成一个环境（`real_robot_bimanual`）](zh-bimanual)
-- [rlgarden-robot-infra](zh-robot-infra)
 - [机械臂控制配置](zh-control-profiles)
 - [在真实机器人上录制示范](zh-recording-demos)
 - [运行与恢复真机实验](zh-real-world-experiments)
@@ -90,6 +103,8 @@
 
 ### 其他
 
-- [真机入门](zh-getting-started-hardware)
-- [基于 Transformer 的动作分块 ACT](zh-act)
+- [硬件入门](zh-getting-started-hardware)
+- [操作员页面：介入](zh-intervening)
+- [通过机器人守护进程运行远程 actor](zh-remote-actor)
+- [基于 Transformer 的动作分块（ACT）](zh-act)
 - [real-world-rl 中文文档入口](zh-docs)

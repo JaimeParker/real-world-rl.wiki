@@ -1,10 +1,8 @@
-> Generated from `docs/zh-CN/README.md` at 1d8c79c; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/README.md` at b0fc55c; edit the file in the repository, not this page.
 
 <a id="documentation-index"></a>
 
 # 文档索引
-
-[中文入口](zh-docs) · [English](docs)
 
 [中文文档入口](zh-docs) — 全部文档的完整中文译文、阅读顺序与操作速查。
 
@@ -12,52 +10,56 @@
 
 ## 教程
 
-使用一台带夹爪的 Franka 机械臂、一套由机器人守护进程读取的 GELLO 主臂和键盘，从尚未配置的机器人 PC 开始，最终部署抓取放置策略。请按顺序阅读。
+一条 Franka 机械臂、Franka Hand、一台 NUC 和 GELLO 主臂，从空白 NUC 到部署抓取放置策略。录制器和 HIL actor 直接在 NUC 运行，每步均为 `rwrl` 命令。请按顺序阅读。
 
 - [0. 总览与安全](zh-tutorial-00-overview)
 - [1. 安装](zh-tutorial-01-install)
-- [2. 配置工作站](zh-tutorial-02-station)
-- [3. 启动守护进程并检查](zh-tutorial-03-daemon)
-- [4. 录制示范](zh-tutorial-04-record-demos)
-- [5. 基础策略 BC 或 ACT](zh-tutorial-05-base-policy)
-- [6. 人工介入操作员指南](zh-tutorial-06-intervening)
-- [7. HIL 训练](zh-tutorial-07-hil-training)
-- [8. 部署](zh-tutorial-08-deploy)
+- [2. 配置工作站](zh-tutorial-02-setup)
+- [3. 启动 Franka](zh-tutorial-03-franka-bringup)
+- [4. 归位、夹爪、相机](zh-tutorial-04-first-motion)
+- [5. 遥操作：GELLO](zh-tutorial-05-teleop-gello)：标定、读回并运行受监督笛卡尔会话
+- [6. 遥操作：SpaceMouse](zh-tutorial-06-teleop-spacemouse)：HID 检查、方向档案、任务坐标系和受监督会话
+- [7. 遥操作：主从跟随](zh-tutorial-07-teleop-leader-follower)：关节空间接管起始、笛卡尔主臂及第二条机械臂（需硬件验证）
+- [8. 录制示范](zh-tutorial-08-record-demos)
+- [9. 基础策略：BC 或 ACT](zh-tutorial-09-base-policy)
+- [10. HIL 训练](zh-tutorial-10-hil-training)
+- [11. 部署](zh-tutorial-11-deploy)
 
-<a id="concepts"></a>
-
-## 概念
-
-各方法与人工介入路径的工作原理。
-
-- [带人工介入的残差 RL（`residual_hil_serl`）](zh-residual)
-- [HIL-RL（SiLRI）](zh-silri)
-- [遥操作：输入源、介入包装器与新增设备](zh-teleop)
-- [将两条机械臂组合成一个环境（`real_robot_bimanual`）](zh-bimanual)
-- [HIL-SERL 路线图：已移植的能力与差异](zh-hil-serl-roadmap)
+录制与训练时放在机器人旁的[操作员页](zh-intervening)。Actor 位于另一台机器时见[通过机器人 daemon 运行远程 actor](zh-remote-actor)。
 
 <a id="reference"></a>
 
 ## 参考
 
-参数、文件格式和硬件细节。
+- [rwrl：工作站命令行](zh-cli)：全局选项、各命令、退出码、JSON
+- [rwrl doctor](zh-doctor)：检查、状态、修复、报告及红色行处理
+- [录制示范：recorder 参数与 pkl 格式](zh-recording-demos)
+- [GELLO 主臂：硬件、标定、机器人 YAML](zh-gello)
+- [SpaceMouse 调试：档案、任务工作空间、会话](zh-spacemouse-commissioning)
+- [设备层：工作站文件、后端、安全规则](zh-devices)
+- [机器人守护进程：服务、RemoteRobot 与进程监督](zh-daemon)
+- [机械臂控制配置](zh-control-profiles)：工作站增益、后端能力与生效设置
+- [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：单臂环境预设
+- [仓库 README](zh-project-readme#running-on-hardware)：动作约定、安全限制、部署、示范约定附属文件、fake 端到端演练
+- [真机实验](zh-real-world-experiments)：持久上传、恢复、结果、局部接管、轨迹归档、任务和观测
+- [已知问题与延期工作](zh-known-issues)：首次真机运行可能遇到的问题、临时处理、计划修复
 
-- [仓库 README](zh-project-readme#running-on-hardware)：动作约定、设备限制、部署、示范约定 sidecar，以及 fake 机器人端到端演练。
-- [GELLO 主臂：硬件、标定与机器人 YAML](zh-gello)。
-- [示范录制：recorder 参数与 pkl 格式](zh-recording-demos)。
-- [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：单臂环境预设。
-- [rwrl：工作站命令行](zh-cli)
-- [SpaceMouse 调试：标定档案、任务坐标系工作区与会话](zh-spacemouse-commissioning)
-- [robot_infra：设备层、配置向导、doctor 与守护进程](zh-robot-infra)。
-- [真机实验](zh-real-world-experiments)：持久上传、恢复、结果、局部接管、轨迹归档、任务与观测。
-- [机械臂控制配置](zh-control-profiles)：工作站增益、后端能力与生效设置。
-- [已知问题与延期工作](zh-known-issues)：首次真机运行可能遇到的问题、临时处理方式和计划修复。
-- [硬件入门](zh-getting-started-hardware)（已迁入教程，保留旧链接）。
+<a id="concepts"></a>
+
+## 概念
+
+方法与人工介入路径的工作原理。
+
+- [带人工介入的残差 RL（`residual_hil_serl`）](zh-residual)
+- [HIL-RL（SiLRI）](zh-silri)
+- [遥操作：输入源、介入包装器、新增设备](zh-teleop)
+- [两条机械臂合为一个环境（`real_robot_bimanual`）](zh-bimanual)
+- [HIL-SERL 路线图：已迁移能力与差异](zh-hil-serl-roadmap)
 
 <a id="hardware-test-cases"></a>
 
 ## 真机测试案例
 
-- [真机测试页索引（英文主版本）](testing)：英文测试页、记录 CSV 约定与证据要求；本目录的 testing 页面为对应中文翻译，真机结果在现场填写。
+- [硬件会话检查表](zh-testing-README)：英文主检查表、记录 CSV 约定及证据要求。硬件结果在现场填写。
 
-GitHub Wiki 由 GitHub Action 从这些仓库文件生成，请直接修改仓库中的文件。
+GitHub Wiki 由 GitHub Action 从这些仓库文件生成，请直接修改仓库文件。

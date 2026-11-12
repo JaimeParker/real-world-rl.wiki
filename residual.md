@@ -1,4 +1,4 @@
-> Generated from `docs/residual.md` at 1d8c79c; edit the file in the repository, not this page.
+> Generated from `docs/residual.md` at b0fc55c; edit the file in the repository, not this page.
 
 # Residual RL with human intervention (`residual_hil_serl`)
 
@@ -6,8 +6,8 @@
 policy, an earlier RL checkpoint or an ACT model) on the real robot, with HIL-SERL's
 actor / learner split, demo buffer and human intervention. The hardware setup, the BC and
 ACT base policies and a first residual run are walked through in the tutorial:
-[05 Base policy](tutorial-05-base-policy) and
-[07 HIL training](tutorial-07-hil-training#residual_hil_serl-bc-base) (two arms:
+[09 Base policy](tutorial-09-base-policy) and
+[10 HIL training](tutorial-10-hil-training#residual_hil_serl-bc-base) (two arms:
 [bimanual.md](bimanual#two-arms-the-tutorial-steps)).
 
 ## Method
@@ -119,7 +119,7 @@ intervened row). On its `--log-freq` boundaries the learner logs, besides the SA
 `losses/actor/residual_bc` and the batch's share of intervened rows as
 `losses/actor/intervened_fraction` (both only on updates that train the actor, so not during
 `--critic-only-updates`). The actor's per-episode `actor/intervention_rate` is the share of
-intervened steps on the robot ([tutorial 07](tutorial-07-hil-training#what-to-watch)).
+intervened steps on the robot ([tutorial 10](tutorial-10-hil-training#what-to-watch)).
 
 ## Warm-up
 
@@ -133,8 +133,8 @@ intervened steps on the robot ([tutorial 07](tutorial-07-hil-training#what-to-wa
 ## Commands
 
 The full commands (learner, actor and eval with a BC and with an ACT base, the env preset and the
-teleop flags) are in [tutorial 07](tutorial-07-hil-training#residual_hil_serl-bc-base); deployment
-is in [tutorial 08](tutorial-08-deploy). The minimal shape, for a GELLO served by the robot daemon
+teleop flags) are in [tutorial 10](tutorial-10-hil-training#residual_hil_serl-bc-base); deployment
+is in [tutorial 11](tutorial-11-deploy). The minimal shape, for a GELLO served by the robot daemon
 on a `joint_delta` env (every role, the learner included, takes `--base-provider`):
 
 ```bash
