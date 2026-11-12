@@ -1,4 +1,4 @@
-> Generated from `docs/bimanual.md` at 6e58fe4; edit the file in the repository, not this page.
+> Generated from `docs/bimanual.md` at e1b8ee2; edit the file in the repository, not this page.
 
 # Two arms as one env (`real_robot_bimanual`)
 
@@ -256,8 +256,8 @@ real_robot_bimanual:
     state_fields: [joint_pos, gripper_pos]
 ```
 
-**Daemon ([03](tutorial-03-daemon)).** The doctor prints `== robot 'left' ==` and
-`== robot 'right' ==` blocks and a final `overall: 2 robots, all passed`; `--robot left` checks one.
+**Daemon ([03](tutorial-03-daemon)).** The doctor prints the device rows of both arms,
+`left.*` and `right.*`, and one final `Result:` line; `--robot left` checks one.
 The same `rwrl daemon --watchdog-s 5` starts both daemons: it prints
 `starting 2 daemons from <path>: 'left' on 0.0.0.0:50051, 'right' on 0.0.0.0:50052`, then each daemon
 prints its own preflight and `serving ...` line. The ports come from the file's `daemon.bind` entries.

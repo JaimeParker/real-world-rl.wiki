@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/control-profiles.md` at 6e58fe4; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/control-profiles.md` at e1b8ee2; edit the file in the repository, not this page.
 
 <a id="arm-control-profiles"></a>
 

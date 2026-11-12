@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/03-daemon.md` at 6e58fe4; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/03-daemon.md` at e1b8ee2; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/03-daemon.md -->
 
