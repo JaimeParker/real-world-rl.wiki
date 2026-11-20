@@ -1,4 +1,4 @@
-> Generated from `docs/README.zh-CN.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/README.zh-CN.md` at f5e68c6; edit the file in the repository, not this page.
 
 <a id="documentation-index"></a>
 
@@ -38,6 +38,7 @@ Franka + Hand + NUC + GELLO：从空白 NUC 到部署策略。录制与 HIL acto
 - [SpaceMouse 调试：档案、任务工作空间、会话](zh-spacemouse-commissioning)
 - [设备层：工作站文件、后端、安全规则](zh-devices)
 - [机器人守护进程：服务、RemoteRobot 与进程监督](zh-daemon)
+- [通过 openpi 策略服务评估 Pi0.5](zh-deploy-openpi)
 - [机械臂控制配置](zh-control-profiles)：工作站增益、后端能力与生效设置
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml)：单臂环境预设
 - [仓库 README](zh-project-readme#running-on-hardware)：动作约定、安全限制、部署、示范约定附属文件、fake 端到端演练

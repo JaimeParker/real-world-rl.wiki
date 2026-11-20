@@ -1,8 +1,10 @@
-> Generated from `README.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `README.md` at f5e68c6; edit the file in the repository, not this page.
 
 # real-world-rl
 
 **Documentation:** [English](docs) · [中文文档入口](zh-docs)
+
+For GPU-hosted Pi0.5 evaluation, see [Deploy with an openpi policy server](deploy-openpi).
 
 **Start here:** the [hardware tutorial](tutorial-00-overview) takes one Franka arm
 with a GELLO leader from an empty NUC to a deployed policy, one `rwrl` command at a time:
@@ -65,7 +67,8 @@ real-world-rl/                   repository real-world-rl (top level)
     teleop/ kinematics/          teleop sources; robot kinematics (numpy)
     training/                    registry, shared args, env building, entrypoints/ (one per method); python -m entry
     demos/ reward/               demo recording, reward-classifier data collection
-    deploy.py                    eval-only deployment of a checkpoint
+    deploy/                      eval-only deployment: checkpoint (rl-garden checkpoints), openpi/ (served openpi policies)
+    contracts/                   data contracts shared across layers: action, checkpoint, trajectory, outcomes
     common/ integrations/        small shared helpers; external integrations (integrations/rlinf)
     devices/ server/             torch-free device layer: devices and backends; the robot daemon and RemoteRobot
     discovery/ doctor/           hardware discovery and station loading; device checks

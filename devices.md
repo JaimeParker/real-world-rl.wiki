@@ -1,4 +1,4 @@
-> Generated from `docs/devices.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/devices.md` at f5e68c6; edit the file in the repository, not this page.
 
 # The device layer
 

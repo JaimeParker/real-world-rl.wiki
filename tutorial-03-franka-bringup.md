@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/03-franka-bringup.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/03-franka-bringup.md` at f5e68c6; edit the file in the repository, not this page.
 
 # 3. Bring up the Franka
 

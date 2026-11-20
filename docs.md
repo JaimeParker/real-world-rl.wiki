@@ -1,4 +1,4 @@
-> Generated from `docs/README.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/README.md` at f5e68c6; edit the file in the repository, not this page.
 
 # Documentation Index
 
@@ -36,6 +36,7 @@ Beside the robot while recording and training: the
 - [SpaceMouse commissioning: profiles, task-frame workspace, sessions](spacemouse-commissioning)
 - [Device layer: station files, backends, safety rules](devices)
 - [Robot daemon: serving, RemoteRobot and supervision](daemon)
+- [Evaluate Pi0.5 with an openpi policy server](deploy-openpi)
 - [Arm control profiles](control-profiles): station gains, backend capabilities and
   effective settings
 - [`examples/presets/hil_single_arm.yaml`](https://github.com/JaimeParker/real-world-rl/blob/main/examples/presets/hil_single_arm.yaml): the

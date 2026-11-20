@@ -1,4 +1,4 @@
-> Generated from `docs/bimanual.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/bimanual.md` at f5e68c6; edit the file in the repository, not this page.
 
 # Two arms as one env (`real_robot_bimanual`)
 
@@ -52,7 +52,7 @@ arm's robot serves a camera, so set `--real_robot_bimanual.<arm>.cameras`.
 
 ## Action
 
-The action-contract layout (`real_world_rl/action_contract.py`) with `num_arms=2`:
+The action-contract layout (`real_world_rl/contracts/action.py`) with `num_arms=2`:
 
 ```
 [left arm block, right arm block, left gripper, right gripper]

@@ -1,8 +1,10 @@
-> Generated from `docs/zh-CN/project-readme.md` at 6129b6a; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/project-readme.md` at f5e68c6; edit the file in the repository, not this page.
 
 # real-world-rl
 
 **文档：** [English](docs) · [中文文档入口](zh-docs)
+
+在 GPU 主机上评估 Pi0.5，请参阅 [openpi 策略部署](zh-deploy-openpi)。
 
 **从这里开始：** [硬件教程](zh-tutorial-00-overview)以一条 Franka 和 GELLO 主臂，从空白 NUC 到部署策略，每步一条 `rwrl` 命令：[安装](zh-tutorial-01-install)、[配置工作站](zh-tutorial-02-setup)、[启动 Franka](zh-tutorial-03-franka-bringup)，然后录制、训练、部署。
 
@@ -44,7 +46,8 @@ real-world-rl/                   repository real-world-rl (top level)
     teleop/ kinematics/          teleop sources; robot kinematics (numpy)
     training/                    registry, shared args, env building, entrypoints/ (one per method); python -m entry
     demos/ reward/               demo recording, reward-classifier data collection
-    deploy.py                    eval-only deployment of a checkpoint
+    deploy/                      eval-only deployment: checkpoint (rl-garden checkpoints), openpi/ (served openpi policies)
+    contracts/                   data contracts shared across layers: action, checkpoint, trajectory, outcomes
     common/ integrations/        small shared helpers; external integrations (integrations/rlinf)
     devices/ server/             torch-free device layer: devices and backends; the robot daemon and RemoteRobot
     discovery/ doctor/           hardware discovery and station loading; device checks
