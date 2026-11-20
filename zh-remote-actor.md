@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/remote-actor.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/remote-actor.md` at ee29b95; edit the file in the repository, not this page.
 
 <!-- English source: docs/remote-actor.md -->
 

@@ -1,8 +1,8 @@
-> Generated from `docs/zh-CN/project-readme.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/project-readme.md` at ee29b95; edit the file in the repository, not this page.
 
 # real-world-rl
 
-**文档：** [English](docs) · [中文文档入口](zh-docs)
+**文档：** [English](docs) · [中文文档入口](zh-docs) · [中文操作教程](https://github.com/JaimeParker/real-world-rl/blob/main/site/index.rst)
 
 在 GPU 主机上评估 Pi0.5，请参阅 [openpi 策略部署](zh-deploy-openpi)。
 

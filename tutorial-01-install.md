@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/01-install.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/01-install.md` at ee29b95; edit the file in the repository, not this page.
 
 # 1. Install
 

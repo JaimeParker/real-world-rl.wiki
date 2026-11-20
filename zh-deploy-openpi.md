@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/deploy-openpi.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/deploy-openpi.md` at ee29b95; edit the file in the repository, not this page.
 
 <!-- English source: docs/deploy-openpi.md -->
 

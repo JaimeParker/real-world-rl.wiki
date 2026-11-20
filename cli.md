@@ -1,4 +1,4 @@
-> Generated from `docs/cli.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/cli.md` at ee29b95; edit the file in the repository, not this page.
 
 # rwrl: station command line
 
@@ -58,6 +58,8 @@ entrypoints and are passed through unchanged; `rwrl train --help` shows the trai
 Global `--preset PATH` prepends `--config PATH`; giving both is a usage error. Global
 `--station`, `--robot`, `--direct`, `--mock`, `--json` and `--yes` are inapplicable and return
 exit code 2. The console scripts, module entrypoints and example scripts remain available.
+
+`deploy-act` runs a standalone ACT checkpoint with the recording preset and demonstration contract sidecar. See the [deployment tutorial](https://github.com/JaimeParker/real-world-rl/blob/main/site/deploy.md).
 
 `deploy-openpi` evaluates a websocket policy on the GPU host and reaches the robot through
 the daemon. It uses the `learning`, `openpi-client` and `grpc` extras for live deployment.

@@ -1,8 +1,8 @@
-> Generated from `README.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `README.md` at ee29b95; edit the file in the repository, not this page.
 
 # real-world-rl
 
-**Documentation:** [English](docs) · [中文文档入口](zh-docs)
+**Documentation:** [English](docs) · [中文文档入口](zh-docs) · [中文操作教程](https://github.com/JaimeParker/real-world-rl/blob/main/site/index.rst)
 
 For GPU-hosted Pi0.5 evaluation, see [Deploy with an openpi policy server](deploy-openpi).
 

@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/11-deploy.md` at 8fb20f8; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/11-deploy.md` at ee29b95; edit the file in the repository, not this page.
 
 # 11. Deploy
 
@@ -35,7 +35,7 @@ active**, unless stated otherwise.
 Deploy reads the saved training configuration; it does not take the training `--config` flag.
 `--config-path` locates a moved `config.json`. Keep the effective settings from
 `local/gello_cartesian.yaml` used in [08](tutorial-08-record-demos) and [10](tutorial-10-hil-training).
-ACT runs through a residual checkpoint.
+For standalone ACT, use `rwrl deploy-act` with the recording preset and demonstration contract; see the [deployment tutorial](https://github.com/JaimeParker/real-world-rl/blob/main/site/deploy.md). Residual bundles use the sequence below.
 
 ## 2. Run without operator takeover
 
