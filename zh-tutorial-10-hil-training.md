@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/10-hil-training.md` at f5e68c6; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/10-hil-training.md` at 2a9b0ef; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/10-hil-training.md -->
 

@@ -1,4 +1,4 @@
-> Generated from `scripts/sync_wiki.py` at f5e68c6; edit the file in the repository, not this page.
+> Generated from `scripts/sync_wiki.py` at 2a9b0ef; edit the file in the repository, not this page.
 
 ## English
 
@@ -104,9 +104,9 @@
 
 ### 其他
 
+- [通过 openpi 策略服务评估 Pi0.5](zh-deploy-openpi)
 - [硬件入门](zh-getting-started-hardware)
 - [操作员页面：介入](zh-intervening)
 - [通过机器人守护进程运行远程 actor](zh-remote-actor)
 - [基于 Transformer 的动作分块（ACT）](zh-act)
-- [通过 openpi 策略服务评估 Pi0.5](zh-deploy-openpi)
 - [real-world-rl 中文文档入口](zh-docs)

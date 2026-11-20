@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/08-record-demos.md` at f5e68c6; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/08-record-demos.md` at 2a9b0ef; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/08-record-demos.md -->
 

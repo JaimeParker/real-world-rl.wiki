@@ -1,4 +1,4 @@
-> Generated from `docs/cli.md` at f5e68c6; edit the file in the repository, not this page.
+> Generated from `docs/cli.md` at 2a9b0ef; edit the file in the repository, not this page.
 
 # rwrl: station command line
 
@@ -216,6 +216,13 @@ status.
 `rwrl doctor` checks the host, the project environment and every station robot, previews
 targeted repairs and applies them with `--fix`. Its checks, statuses, repairs, report directory,
 JSON and exit codes are on its own page: [rwrl doctor](doctor).
+
+For deployment links, use
+`rwrl doctor --link HOST:PORT [--ssh [USER@]HOST] [--remote-bind HOST:PORT] [--policy HOST:PORT] [--token TOKEN]`.
+The address is the client-visible gRPC endpoint, `--ssh` enables SSH and forwarding checks (`--remote-bind` names the daemon address on the NUC),
+`--policy` reads websocket metadata, and `--token` authenticates gRPC. See the
+[station link schema and repairs](doctor#grpc-and-ssh-link-rows).
+
 
 ## Home: resolve, save and move
 

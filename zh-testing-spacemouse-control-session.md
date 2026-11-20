@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/testing/spacemouse-control-session.md` at f5e68c6; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/testing/spacemouse-control-session.md` at 2a9b0ef; edit the file in the repository, not this page.
 
 <!-- English source: docs/testing/spacemouse-control-session.md -->
 
