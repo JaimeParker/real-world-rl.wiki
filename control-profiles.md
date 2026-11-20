@@ -1,4 +1,4 @@
-> Generated from `docs/control-profiles.md` at 2a9b0ef; edit the file in the repository, not this page.
+> Generated from `docs/control-profiles.md` at 8fb20f8; edit the file in the repository, not this page.
 
 # Arm control profiles
 
