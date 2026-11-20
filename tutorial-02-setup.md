@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/02-setup.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/02-setup.md` at 6129b6a; edit the file in the repository, not this page.
 
 # 2. Set up the station
 
@@ -113,7 +113,7 @@ rwrl discover
 rwrl --json discover
 ```
 
-*You should see:* sections `cameras:` (RealSense serials), `teleops:` (for example the GELLO's
+*You should see:* sections `cameras:` (camera serials by backend: `realsense`, `zed`, `zed_uvc`), `teleops:` (for example the GELLO's
 `/dev/serial/by-id/...` path), `can interfaces:`, `hosts:` and `hid devices:`, each `none` when
 nothing is found. `hosts:` lists the robot IPs of an existing station file only; `discover`
 never connects to them. With `--json` the same report is one object with `schema_version: 1`

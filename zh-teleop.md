@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/teleop.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/teleop.md` at 6129b6a; edit the file in the repository, not this page.
 
 <a id="teleoperation"></a>
 

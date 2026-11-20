@@ -1,4 +1,4 @@
-> Generated from `docs/cli.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/cli.md` at 6129b6a; edit the file in the repository, not this page.
 
 # rwrl: station command line
 

@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/tutorial/00-overview.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/tutorial/00-overview.md` at 6129b6a; edit the file in the repository, not this page.
 
 <!-- English source: docs/tutorial/00-overview.md -->
 

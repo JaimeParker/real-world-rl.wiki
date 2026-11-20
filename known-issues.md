@@ -1,4 +1,4 @@
-> Generated from `docs/known-issues.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/known-issues.md` at 6129b6a; edit the file in the repository, not this page.
 
 # Known issues and deferred work
 

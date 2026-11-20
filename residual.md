@@ -1,4 +1,4 @@
-> Generated from `docs/residual.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/residual.md` at 6129b6a; edit the file in the repository, not this page.
 
 # Residual RL with human intervention (`residual_hil_serl`)
 

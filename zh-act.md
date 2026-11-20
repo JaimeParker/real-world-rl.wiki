@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/act.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/act.md` at 6129b6a; edit the file in the repository, not this page.
 
 <a id="action-chunking-with-transformers-act"></a>
 

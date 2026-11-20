@@ -1,4 +1,4 @@
-> Generated from `docs/zh-CN/spacemouse-commissioning.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/zh-CN/spacemouse-commissioning.md` at 6129b6a; edit the file in the repository, not this page.
 
 <a id="spacemouse-commissioning-profiles-task-frame-workspace-sessions"></a>
 

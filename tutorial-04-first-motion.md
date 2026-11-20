@@ -1,4 +1,4 @@
-> Generated from `docs/tutorial/04-first-motion.md` at b0fc55c; edit the file in the repository, not this page.
+> Generated from `docs/tutorial/04-first-motion.md` at 6129b6a; edit the file in the repository, not this page.
 
 # 4. Home, gripper, cameras
 
